@@ -1,0 +1,148 @@
+#!/usr/bin/env node
+// 测试用的假 vc-render（底座的快速模式命令）：--print-style-schema、--check-style、--print-style、--list-fonts、--font-sheet。
+// 风格 schema 是真 schema 的一小块，--check-style 按它校验，报错格式照真的（“  overrides.<字段>：原因（现在是 …）”，退出码 1）。
+// 每次调用记一行到 VC_FAKE_KIT_LOG：{bin, argv, cwd, workspace}。VC_FAKE_FONTS_MISSING=wenkai,kuaile 让这几款 available 为 false；
+// VC_FAKE_SHEET_FAIL=1 时 --font-sheet 失败。
+import fs from 'node:fs';
+import path from 'node:path';
+
+const argv = process.argv.slice(2);
+if (process.env.VC_FAKE_KIT_LOG) {
+  fs.appendFileSync(process.env.VC_FAKE_KIT_LOG, JSON.stringify({ bin: 'vc-render', argv, cwd: process.cwd(), workspace: process.env.VC_WORKSPACE ?? null }) + '\n');
+}
+const out = (v) => process.stdout.write(JSON.stringify(v) + '\n');
+const fail = (msg, code = 1) => {
+  process.stderr.write(`vc-render：失败：${msg}\n`);
+  process.exit(code);
+};
+
+const FONTS = ['sans', 'serif', 'wenkai', 'smiley', 'kuaile', 'huangyou', 'xiaowei', 'mashan'];
+const color = { type: 'string', pattern: '^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$' };
+const SCHEMA = {
+  type: 'object',
+  properties: {
+    name: { type: 'string', description: '风格名字' },
+    fonts: {
+      type: 'object',
+      properties: {
+        title: { type: 'string', enum: FONTS },
+        body: { type: 'string', enum: FONTS },
+        label: { type: 'string', enum: [...FONTS, 'mono'] },
+      },
+    },
+    colors: { type: 'object', properties: { accent: color, accent2: color } },
+    captions: {
+      type: 'object',
+      properties: {
+        fontSize: { type: 'number', minimum: 20, maximum: 200 },
+        fontWeight: { type: 'integer', minimum: 100, maximum: 900 },
+        reveal: { type: 'boolean' },
+        color: { anyOf: [color, { type: 'string', enum: ['accent', 'accent2', 'auto', 'transparent'] }] },
+        stroke: { type: 'object', properties: { color, width: { type: 'number', minimum: 0, maximum: 20 } } },
+      },
+    },
+  },
+};
+const BUILTIN = {
+  clean: { name: '简洁口播', fonts: { title: 'sans', body: 'sans', label: 'sans' }, colors: { accent: '#FFD400', accent2: '#FFFFFF' }, captions: { fontSize: 64, fontWeight: 700, reveal: false, color: '#FFFFFF', stroke: { color: '#000000', width: 6 } } },
+  knowledge: { name: '知识卡片', fonts: { title: 'serif', body: 'sans', label: 'mono' }, colors: { accent: '#2F6BFF', accent2: '#FFFFFF' }, captions: { fontSize: 60, fontWeight: 600, reveal: false, color: 'auto', stroke: { color: '#000000', width: 4 } } },
+  variety: { name: '综艺花字', fonts: { title: 'sans', body: 'sans', label: 'sans' }, colors: { accent: '#FF3366', accent2: '#FFE14D' }, captions: { fontSize: 72, fontWeight: 900, reveal: true, color: '#FFFFFF', stroke: { color: '#000000', width: 8 } } },
+  business: { name: '商务稳重', fonts: { title: 'serif', body: 'serif', label: 'sans' }, colors: { accent: '#C8A15A', accent2: '#FFFFFF' }, captions: { fontSize: 58, fontWeight: 500, reveal: false, color: '#FFFFFF', stroke: { color: '#000000', width: 3 } } },
+};
+
+const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+const merge = (a, b) => {
+  if (!isObj(a) || !isObj(b)) return b === undefined ? a : b;
+  const r = { ...a };
+  for (const [k, v] of Object.entries(b)) r[k] = merge(a[k], v);
+  return r;
+};
+
+function check(node, value, at, errors) {
+  const shown = isObj(value) ? '' : `（现在是 ${JSON.stringify(value)}）`;
+  if (node.anyOf) {
+    if (!node.anyOf.some((n) => { const e = []; check(n, value, at, e); return !e.length; })) errors.push(`  overrides.${at}：不是颜色，要写成 #RRGGBB，或 accent、accent2、auto、transparent${shown}`);
+    return;
+  }
+  if (node.type === 'object') {
+    if (!isObj(value)) return errors.push(`  overrides.${at}：要是一个对象${shown}`);
+    for (const [k, v] of Object.entries(value)) {
+      const child = node.properties?.[k];
+      if (!child) errors.push(`  overrides.${at ? `${at}.` : ''}${k}：没有这个字段 ${JSON.stringify(k)}（能写的字段见 vc-render --print-style-schema）`);
+      else check(child, v, at ? `${at}.${k}` : k, errors);
+    }
+    return;
+  }
+  if (node.enum && !node.enum.includes(value)) return errors.push(`  overrides.${at}：无效选项：期望以下之一 ${node.enum.map((x) => JSON.stringify(x)).join('|')}${shown}`);
+  if (node.type === 'number' || node.type === 'integer') {
+    if (typeof value !== 'number') return errors.push(`  overrides.${at}：无效输入：期望 数字，实际接收 ${typeof value}${shown}`);
+    if (node.type === 'integer' && !Number.isInteger(value)) return errors.push(`  overrides.${at}：要是整数${shown}`);
+    if (value < node.minimum || value > node.maximum) return errors.push(`  overrides.${at}：要在 ${node.minimum}–${node.maximum} 之间${shown}`);
+  }
+  if (node.type === 'boolean' && typeof value !== 'boolean') return errors.push(`  overrides.${at}：无效输入：期望 布尔值${shown}`);
+  if (node.type === 'string' && typeof value !== 'string') return errors.push(`  overrides.${at}：无效输入：期望 字符串${shown}`);
+  if (node.pattern && !new RegExp(node.pattern).test(value)) return errors.push(`  overrides.${at}：不是颜色，要写成 #RRGGBB${shown}`);
+}
+
+function load(file) {
+  let spec;
+  try {
+    spec = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (err) {
+    fail(`找不到风格文件 ${file}`);
+  }
+  if (!BUILTIN[spec.base]) fail(`风格文件 ${file} 不对：\n  base：要是内置风格之一：clean、knowledge、variety、business`);
+  const errors = [];
+  if (spec.overrides !== undefined) {
+    const { name: _n, ...rest } = SCHEMA.properties;
+    check({ type: 'object', properties: rest }, spec.overrides, '', errors);
+  }
+  if (errors.length) fail(`风格文件 ${file} 不对：\n${errors.join('\n')}`);
+  return { name: spec.name, base: spec.base, style: { ...merge(BUILTIN[spec.base], spec.overrides ?? {}), name: spec.name } };
+}
+
+const opt = (name) => {
+  const i = argv.indexOf(name);
+  return i >= 0 ? argv[i + 1] : undefined;
+};
+
+switch (argv[0]) {
+  case '--print-style-schema':
+    out(SCHEMA);
+    break;
+  case '--check-style': {
+    const s = load(argv[1]);
+    process.stderr.write(`vc-render：风格文件没问题：${s.name}（基于 ${s.base}）\n`);
+    out({ ok: true, name: s.name, base: s.base });
+    break;
+  }
+  case '--print-style': {
+    const ref = argv[1];
+    if (BUILTIN[ref]) out({ id: ref, kind: 'builtin', name: BUILTIN[ref].name, style: BUILTIN[ref] });
+    else if (/\.json$/.test(ref)) {
+      const s = load(path.resolve(ref));
+      out({ id: path.basename(ref, '.json'), kind: 'custom', name: s.name, base: s.base, file: ref, style: s.style });
+    } else if (/^STY-\d{4,}$/.test(ref)) {
+      const file = path.join(process.env.VC_WORKSPACE || process.cwd(), 'operations/styles', `${ref}.json`);
+      const s = load(file);
+      out({ id: ref, kind: 'custom', name: s.name, base: s.base, file, style: s.style });
+    } else fail(`风格编号不对：${ref}`);
+    break;
+  }
+  case '--list-fonts': {
+    const missing = (process.env.VC_FAKE_FONTS_MISSING ?? '').split(',').filter(Boolean);
+    out(FONTS.map((id) => ({ id, name: `字体 ${id}`, use: ['title', 'body', 'label'], license: 'OFL-1.1', available: !missing.includes(id) })));
+    break;
+  }
+  case '--font-sheet': {
+    const file = opt('--out');
+    if (!file) fail('--font-sheet 缺少 --out', 2);
+    if (process.env.VC_FAKE_SHEET_FAIL === '1') fail('Chrome 起不来');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, Buffer.from([0xff, 0xd8, 0xff, 0xe0]));
+    out({ out: file, fonts: FONTS.length });
+    break;
+  }
+  default:
+    fail(`假的 vc-render 不认识：${argv.join(' ')}`, 2);
+}

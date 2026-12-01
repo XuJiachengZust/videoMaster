@@ -1,0 +1,1710 @@
+{
+ "generator": "apps/runner/test/parity/gen_golden_small.py",
+ "python": "3.9.6",
+ "seed": 20261103,
+ "cases": [
+  {
+   "name": "count 多段",
+   "argv": [
+    "count",
+    "门店装修[停顿]避坑",
+    "AI agent 2026"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "17 字（不含方括号占位），约 3.4–3.8 秒\n",
+   "code": 0
+  },
+  {
+   "name": "count 空",
+   "argv": [
+    "count"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "0 字（不含方括号占位），约 0.0–0.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "count 只有占位",
+   "argv": [
+    "count",
+    "[停顿][画面：门头]"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "0 字（不含方括号占位），约 0.0–0.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "count 没收尾的方括号",
+   "argv": [
+    "count",
+    "门店[没收尾 装修"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "7 字（不含方括号占位），约 1.4–1.6 秒\n",
+   "code": 0
+  },
+  {
+   "name": "count --file 有口播行",
+   "argv": [
+    "count",
+    "--file",
+    "board.md"
+   ],
+   "files": {
+    "board.md": "IyDliIbplZwKLSDnlLvpnaLvvJrpl6jlpLQKLSDlj6Pmkq3vvJrku4rlpKnor7TkuInku7bkuovjgIIKLSDlj6Pmkq3vvIjlvIDlnLrvvInvvJoqKuS9oOWlvSoq4oCc5pyL5Y+L4oCd77yBCg=="
+   },
+   "outputs": {},
+   "stdout": "10 字（不含方括号占位），约 2.0–2.2 秒\n",
+   "code": 0
+  },
+  {
+   "name": "count --file 整份文本",
+   "argv": [
+    "count",
+    "--file",
+    "script.md"
+   ],
+   "files": {
+    "script.md": "5LuK5aSp6K+05LiJ5Lu25LqL44CCCuesrOS4gO+8jOWIq+S5seS5sO+8gQo="
+   },
+   "outputs": {},
+   "stdout": "11 字（不含方括号占位），约 2.2–2.4 秒\n",
+   "code": 0
+  },
+  {
+   "name": "count --file CRLF 和 BOM",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "77u/LSDlj6Pmkq3vvJrkuIDkuozkuIkNCi0g5Y+j5pKt77ya5Zub5LqUDQo="
+   },
+   "outputs": {},
+   "stdout": "2 字（不含方括号占位），约 0.4–0.4 秒\n",
+   "code": 0
+  },
+  {
+   "name": "count --file 不存在",
+   "argv": [
+    "count",
+    "--file",
+    "nope.md"
+   ],
+   "files": {},
+   "exception": "FileNotFoundError",
+   "outputs": {},
+   "stdout": "",
+   "code": 1
+  },
+  {
+   "name": "count --file= 当正文",
+   "argv": [
+    "count",
+    "--file=board.md"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "11 字（不含方括号占位），约 2.2–2.4 秒\n",
+   "code": 0
+  },
+  {
+   "name": "compare 一致",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5LuK5aSp6K+05LiJ5Lu25LqL44CC56ys5LiA77yM5Yir5Lmx5Lmw77yBCg==",
+    "b.md": "LSDlj6Pmkq3vvJrku4rlpKnor7TkuInku7bkuovjgIIKLSDlj6Pmkq3vvJoqKuesrOS4gCoq77yM4oCc5Yir5Lmx5Lmw4oCd77yBCg=="
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  },
+  {
+   "name": "compare 不一致",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5LuK5aSp6K+05LiJ5Lu25LqL44CCCg==",
+    "b.md": "LSDlj6Pmkq3vvJrku4rlpKnor7Tlm5vku7bkuovjgILnrKzkuozlj6XjgIIKLSDlj6Pmkq3vvJpb5oyJ5YiG5pSvIEFdIOi3s+i/hwotIOWPo+aSre+8muWFiOaMieWIhuaUr+ivtAo="
+   },
+   "outputs": {},
+   "stdout": "不一致：今天说四件事。\n不一致：第二句。\n2 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "compare 分支和替代说法",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "57uT5p6c5piv4oCU4oCU5b6I5b+r44CCCg==",
+    "b.md": "LSDlj6Pmkq3vvJrnu5PmnpzmmK/igJTigJRb5oyJ5YiG5pSv77ya5b+rXeW+iOW/q+OAgu+8iOacieS7i+WFpeaXtu+8muaFou+8iQotIOWPo+aSre+8mue7k+aenOaYr+KAlOKAlOW+iOW/q+OAgu+8iOaIlu+8muW+iOaFou+8iQo="
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  },
+  {
+   "name": "compare 空行跨行匹配",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "55Sy44CCCg==",
+    "b.md": "5qCH6aKYCgogICAKLSDlj6Pmkq3vvJrnlLLjgIIKCg=="
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  },
+  {
+   "name": "compare 缺文件",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "eA=="
+   },
+   "exception": "FileNotFoundError",
+   "outputs": {},
+   "stdout": "",
+   "code": 1
+  },
+  {
+   "name": "没有子命令",
+   "argv": [],
+   "files": {},
+   "outputs": {},
+   "stdout": "口播字数、时长估算与一致性检查（只用标准库）。\n\n用法：\n  python3 voiceover.py count \"口播文本\" [\"更多文本\" ...]\n      统计中文、字母、数字字符数，按每秒 4.5 和 5 字估算朗读秒数。\n  python3 voiceover.py count --file 文件\n      统计文件里所有“口播：”行（分镜）或整份文本。\n  python3 voiceover.py compare 脚本.md 分镜.md\n      检查分镜中每条“- 口播：”行是否逐句出现在脚本里（忽略空白、加粗和引号）。\n      方括号占位、“按分支”指引行会跳过或按原样比较。不一致时退出码为 1。\n\n",
+   "code": 2
+  },
+  {
+   "name": "不认识的子命令",
+   "argv": [
+    "nope"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "口播字数、时长估算与一致性检查（只用标准库）。\n\n用法：\n  python3 voiceover.py count \"口播文本\" [\"更多文本\" ...]\n      统计中文、字母、数字字符数，按每秒 4.5 和 5 字估算朗读秒数。\n  python3 voiceover.py count --file 文件\n      统计文件里所有“口播：”行（分镜）或整份文本。\n  python3 voiceover.py compare 脚本.md 分镜.md\n      检查分镜中每条“- 口播：”行是否逐句出现在脚本里（忽略空白、加粗和引号）。\n      方括号占位、“按分支”指引行会跳过或按原样比较。不一致时退出码为 1。\n\n",
+   "code": 2
+  },
+  {
+   "name": "随机 count 0",
+   "argv": [
+    "count",
+    "10万10万"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "6 字（不含方括号占位），约 1.2–1.3 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 1",
+   "argv": [
+    "count",
+    "😀3预算——？——〇０」"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "3 字（不含方括号占位），约 0.6–0.7 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 2",
+   "argv": [
+    "count",
+    "“[按分支：A]"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "0 字（不含方括号占位），约 0.0–0.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 3",
+   "argv": [
+    "count",
+    "」[停顿]　　”\t”[画面：门头]。——",
+    "装修"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "2 字（不含方括号占位），约 0.4–0.4 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 4",
+   "argv": [
+    "count",
+    "[画面：门头]——\"，"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "0 字（不含方括号占位），约 0.0–0.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 5",
+   "argv": [
+    "count",
+    "\u001c避坑AI「3[按分支：A]"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "5 字（不含方括号占位），约 1.0–1.1 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 6",
+   "argv": [
+    "count",
+    "？避坑]agent",
+    "[画面：门头]*，\"装修",
+    "x「10万避坑3」agentＡ﻿agent"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "26 字（不含方括号占位），约 5.2–5.8 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 7",
+   "argv": [
+    "count",
+    "agentÜ 鿿3[停顿]鿿\t",
+    "",
+    ""
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "8 字（不含方括号占位），约 1.6–1.8 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 8",
+   "argv": [
+    "count",
+    "」*"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "0 字（不含方括号占位），约 0.0–0.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 9",
+   "argv": [
+    "count",
+    "？x，éＡ"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "1 字（不含方括号占位），约 0.2–0.2 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 10",
+   "argv": [
+    "count",
+    "]“Ａ「x",
+    "**。\"工期〇",
+    "按分支agent豆包按分支x ﻿〇预算　"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "19 字（不含方括号占位），约 3.8–4.2 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 11",
+   "argv": [
+    "count",
+    "按分支]、😀[",
+    "「豆包！——！"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "5 字（不含方括号占位），约 1.0–1.1 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 12",
+   "argv": [
+    "count",
+    ""
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "0 字（不含方括号占位），约 0.0–0.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 13",
+   "argv": [
+    "count",
+    " 按分支 。10万！〇[停顿]é\t**",
+    "避坑〇[按分支：A]门店**[按分支：A]」"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "10 字（不含方括号占位），约 2.0–2.2 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 14",
+   "argv": [
+    "count",
+    "\u001c😀",
+    ""
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "0 字（不含方括号占位），约 0.0–0.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 15",
+   "argv": [
+    "count",
+    "*工期〇",
+    "﻿[按分支：A]😀AIÜＡ按分支"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "7 字（不含方括号占位），约 1.4–1.6 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 16",
+   "argv": [
+    "count",
+    "*10万豆包[工期」Ａ「豆包、",
+    "10万﻿「\"」预算、é"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "14 字（不含方括号占位），约 2.8–3.1 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 17",
+   "argv": [
+    "count",
+    "[工期。“、 *按分支预算",
+    "豆包装修预算按分支”][停顿]一豆包Ü ",
+    "  "
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "19 字（不含方括号占位），约 3.8–4.2 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 18",
+   "argv": [
+    "count",
+    "工期AIAI。*",
+    "agent——é装修“ 😀",
+    "　０*[停顿]\u001c鿿，「x"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "15 字（不含方括号占位），约 3.0–3.3 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 19",
+   "argv": [
+    "count",
+    "AI「　10万？Ａ“「",
+    "，**x〇按分支门店按分支 "
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "14 字（不含方括号占位），约 2.8–3.1 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 20",
+   "argv": [
+    "count",
+    "[按分支：A]００10万]——AI",
+    "[Ａ０——工期\t门店０装修**"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "11 字（不含方括号占位），约 2.2–2.4 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 21",
+   "argv": [
+    "count",
+    "]]？ 按分支[agent\u001c*预算é",
+    "——é2026﻿，“Ａ——",
+    "“Ａ\tＡ[停顿]。Ａ”〇〇"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "14 字（不含方括号占位），约 2.8–3.1 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 22",
+   "argv": [
+    "count",
+    "、Ü",
+    "避坑「一门店门店",
+    "3\"Ü门店工期"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "12 字（不含方括号占位），约 2.4–2.7 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 23",
+   "argv": [
+    "count",
+    "",
+    "Ü————？x",
+    "AI０10万””[按分支：A]"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "6 字（不含方括号占位），约 1.2–1.3 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 24",
+   "argv": [
+    "count",
+    "é3[****工期😀按分支",
+    "」Ａ〇\"避坑",
+    "０、]〇é"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "8 字（不含方括号占位），约 1.6–1.8 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 25",
+   "argv": [
+    "count",
+    "é"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "0 字（不含方括号占位），约 0.0–0.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 26",
+   "argv": [
+    "count",
+    "\"]、」　鿿豆包　[停顿]豆包。"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "5 字（不含方括号占位），约 1.0–1.1 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 27",
+   "argv": [
+    "count",
+    " ”x按分支鿿避坑😀[按分支：A]",
+    "鿿é"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "8 字（不含方括号占位），约 1.6–1.8 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 28",
+   "argv": [
+    "count",
+    "按分支[，Ａ〇」\té预算é装修",
+    "[10万。é”Ａ 装修"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "12 字（不含方括号占位），约 2.4–2.7 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 29",
+   "argv": [
+    "count",
+    "  \t装修——“\u001c〇Ａ",
+    "〇，",
+    "﻿。"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "2 字（不含方括号占位），约 0.4–0.4 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 30",
+   "argv": [
+    "count",
+    "？Ａ〇\t”agent」",
+    "3 。 [画面：门头]AI**"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "8 字（不含方括号占位），约 1.6–1.8 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 31",
+   "argv": [
+    "count",
+    "——一3「agentAI10万",
+    "。agent一[画面：门头]3[画面：门头]门店",
+    "预算[x"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "24 字（不含方括号占位），约 4.8–5.3 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 32",
+   "argv": [
+    "count",
+    "😀“ 」*Ａ"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "0 字（不含方括号占位），约 0.0–0.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 33",
+   "argv": [
+    "count",
+    ""
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "0 字（不含方括号占位），约 0.0–0.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 34",
+   "argv": [
+    "count",
+    "10万é"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "3 字（不含方括号占位），约 0.6–0.7 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 35",
+   "argv": [
+    "count",
+    "10万xagentＡ“",
+    "﻿"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "9 字（不含方括号占位），约 1.8–2.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 36",
+   "argv": [
+    "count",
+    "",
+    "é、é\"。。**预算Ü[按分支：A]"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "2 字（不含方括号占位），约 0.4–0.4 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 37",
+   "argv": [
+    "count",
+    " é3😀，\t﻿　\u001c〇",
+    "门店，豆包😀[按分支：A]——😀"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "5 字（不含方括号占位），约 1.0–1.1 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 38",
+   "argv": [
+    "count",
+    "预算 AI一「",
+    "、x[停顿]😀\u001c门店AI[停顿]",
+    "工期agent**」[按分支：A]——Ü"
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "17 字（不含方括号占位），约 3.4–3.8 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count 39",
+   "argv": [
+    "count",
+    "豆包😀 AI按分支[按分支：A]",
+    "　é，x]é、？",
+    ""
+   ],
+   "files": {},
+   "outputs": {},
+   "stdout": "8 字（不含方括号占位），约 1.6–1.8 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 0",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "LeWPo+aSre+8ml3pgb/lnZENCi0g5Y+j5pKt77ya44CH5bel5pyf44CB5bel5pyf5LiACe+8oe+8ocOcCg=="
+   },
+   "outputs": {},
+   "stdout": "7 字（不含方括号占位），约 1.4–1.6 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 1",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "8J+YgGFnZW50DQrvvIHvvJ94wqDpooTnrpcNCjNb5YGc6aG/XQ=="
+   },
+   "outputs": {},
+   "stdout": "9 字（不含方括号占位），约 1.8–2.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 2",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "ICAtIOWPo+aSre+8iOW8gOWcuu+8ie+8mlvlgZzpob9d44CBW+eUu+mdou+8mumXqOWktF3DqcOp6b+/w5zigJTigJRhZ2VudA0KKiDlj6Pmkq3vvJocM+mXqOW6l+mBv+WdkVvosYbljIXpl6jlupfkuIDpgb/lnZEK"
+   },
+   "outputs": {},
+   "stdout": "6 字（不含方括号占位），约 1.2–1.3 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 3",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "LSDlj6Pmkq3vvJrpooTnrpd45bel5pyf77yfYWdlbnR4IOS4gA0KDQoNCg0K"
+   },
+   "outputs": {},
+   "stdout": "12 字（不含方括号占位），约 2.4–2.7 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 4",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "woUNCi0g5Y+j5pKt77yIQSDliIbmlK/vvInvvJrigJ0yMDI2W+WBnOmhv13ChSrvvKEJW+WBnOmhv10NCg0KICAtIOWPo+aSre+8iOW8gOWcuu+8ie+8muKAnemihOeulzIwMjZdIOmihOeul+mihOeul1vnlLvpnaLvvJrpl6jlpLRd4oCdDQotIOWPo+aSre+8muOAgeKAnDPwn5iA44CCDQoNCiAgLSDlj6Pmkq3vvIjlvIDlnLrvvInvvJrjgI3jgILjgIJb5oyJ5YiG5pSv77yaQV3igJ0K"
+   },
+   "outputs": {},
+   "stdout": "15 字（不含方括号占位），约 3.0–3.3 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 5",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "LSDnlLvpnaLvvJrwn5iA5oyJ5YiG5pSvwoUJw6ki6aKE566XWzIwMjYK"
+   },
+   "outputs": {},
+   "stdout": "11 字（不含方括号占位），约 2.2–2.4 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 6",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "Cg=="
+   },
+   "outputs": {},
+   "stdout": "0 字（不含方括号占位），约 0.0–0.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 7",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "W+WBnOmhv13vvJANCi0g5Y+j5pKt77ya8J+YgCoqwoUNCi0g55S76Z2i77ya44CMDQrvvIwK"
+   },
+   "outputs": {},
+   "stdout": "0 字（不含方括号占位），约 0.0–0.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 8",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "CS0g5Y+j5pKt77ya4oCU4oCU5oyJ5YiG5pSvCgoKChxb5YGc6aG/XeW3peacn0FJ4oCU4oCUCgoKCi0g5Y+j5pKt77yIQSDliIbmlK/vvInvvJoqKmFnZW50IO+7v+OAhwoK"
+   },
+   "outputs": {},
+   "stdout": "8 字（不含方括号占位），约 1.6–1.8 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 9",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "6YG/5Z2R6LGG5YyFHF1BSQ=="
+   },
+   "outputs": {},
+   "stdout": "6 字（不含方括号占位），约 1.2–1.3 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 10",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "44CALSDlj6Pmkq3vvJoyMDI277u/77yQ6Zeo5bqXQUkNCumBv+WdkeS4gPCfmIDvu7/oo4Xkv64NCioqMjAyNu+8geOAjemihOeulw0KDQoNClvnlLvpnaLvvJrpl6jlpLRd"
+   },
+   "outputs": {},
+   "stdout": "8 字（不含方括号占位），约 1.6–1.8 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 11",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "77yQeAotIOeUu+mdou+8msOc44CM5LiA44CA6aKE566X4oCd6Zeo5bqX4oCd77yBCgktIOWPo+aSre+8mu+8kHjpl6jlupcq6aKE566XCnjigJzjgIfvvJAK"
+   },
+   "outputs": {},
+   "stdout": "5 字（不含方括号占位），约 1.0–1.1 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 12",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "LSDlj6Pmkq3vvJrCoO+8ge+8n/CfmIDigJTigJQKCgoKLeWPo+aSre+8mgnvvKHvu79BSeOAje+8oeijheS/rgoKCgotIOWPo+aSre+8iEEg5YiG5pSv77yJ77ya4oCU4oCUW+eUu+mdou+8mumXqOWktF1dIOmihOeul8KgQUnDnAoK"
+   },
+   "outputs": {},
+   "stdout": "8 字（不含方括号占位），约 1.6–1.8 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 13",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "DQoqIOWPo+aSre+8mhwyMDI2eFvlgZzpob9dW0FJIMOpw5wNCgktIOWPo+aSre+8mu+7vw0KDQoJLSDlj6Pmkq3vvJrjgIwqW+OAjcKgwqDvvKHvvKENCg0KLSDnlLvpnaLvvJrosYbljIXDqWFnZW5044CHW+eUu+mdou+8mumXqOWktF1b55S76Z2i77ya6Zeo5aS0XQo="
+   },
+   "outputs": {},
+   "stdout": "0 字（不含方括号占位），约 0.0–0.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 14",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "77yhW+eUu+mdou+8mumXqOWktF3pgb/lnZEKCi0g5Y+j5pKt77yIQSDliIbmlK/vvInvvJrpgb/lnZE="
+   },
+   "outputs": {},
+   "stdout": "2 字（不含方括号占位），约 0.4–0.4 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 15",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "wqDjgILwn5iACgoKCi0g5Y+j5pKt77yaM3jjgIA="
+   },
+   "outputs": {},
+   "stdout": "2 字（不含方括号占位），约 0.4–0.4 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 16",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": ""
+   },
+   "outputs": {},
+   "stdout": "0 字（不含方括号占位），约 0.0–0.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 17",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": ""
+   },
+   "outputs": {},
+   "stdout": "0 字（不含方括号占位），约 0.0–0.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 18",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "ICAtIOWPo+aSre+8iOW8gOWcuu+8ie+8muOAghxbCuixhuWMheixhuWMhcOp77yhCgktIOWPo+aSre+8muOAgVvlgZzpob9d6KOF5L+u6Zeo5bqXXcKF6Zeo5bqXCg=="
+   },
+   "outputs": {},
+   "stdout": "6 字（不含方括号占位），约 1.2–1.3 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 19",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "CiAgLSDlj6Pmkq3vvIjlvIDlnLrvvInvvJog4oCdImFnZW506LGG5YyF77yB77u/wqAK77yfw5wK"
+   },
+   "outputs": {},
+   "stdout": "7 字（不含方括号占位），约 1.4–1.6 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 20",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "LSDlj6Pmkq3vvJpb6aKE566XCgotIOWPo+aSre+8mumBv+WdkeS4gMOpCgoK"
+   },
+   "outputs": {},
+   "stdout": "5 字（不含方括号占位），约 1.0–1.1 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 21",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "CS0g5Y+j5pKt77yaWzIwMjbigJ0K"
+   },
+   "outputs": {},
+   "stdout": "4 字（不含方括号占位），约 0.8–0.9 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 22",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "LSDlj6Pmkq3vvJpb5YGc6aG/XQ0KLeWPo+aSre+8muOAgeOAgO+8gQ0KCS0g5Y+j5pKt77ya44CAW+aMieWIhuaUr++8mkFdM10NCi3lj6Pmkq3vvJrjgIANCiAgLSDlj6Pmkq3vvIjlvIDlnLrvvInvvJrvvIwxMOS4h++8gQ0KLSDlj6Pmkq3vvIhBIOWIhuaUr++8ie+8muW3peacnw0K44CALSDlj6Pmkq3vvJrmjInliIbmlK/jgIDvvKE="
+   },
+   "outputs": {},
+   "stdout": "9 字（不含方括号占位），约 1.8–2.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 23",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "IvCfmIBb5YGc6aG/XQkKCi0g5Y+j5pKt77yIQSDliIbmlK/vvInvvJrjgIDpooTnrpcKCuOAgC0g5Y+j5pKt77yawqAKCuaMieWIhuaUrwoK6LGG5YyF"
+   },
+   "outputs": {},
+   "stdout": "2 字（不含方括号占位），约 0.4–0.4 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 24",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "Cg=="
+   },
+   "outputs": {},
+   "stdout": "0 字（不含方括号占位），约 0.0–0.0 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 25",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "MTDkuIcxMOS4h+mXqOW6lzIwMjYK"
+   },
+   "outputs": {},
+   "stdout": "12 字（不含方括号占位），约 2.4–2.7 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 26",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "CS0g5Y+j5pKt77yaMjAyNuOAjTEw5LiH77yhCgot5Y+j5pKt77yaIgoK44CALSDlj6Pmkq3vvJrvvKHvvJDDnOOAguOAh+OAjeKAlOKAlAoKCS0g5Y+j5pKt77yaCSoq6Zeo5bqX77yMCgotIOeUu+mdou+8muOAh++8jDEw5LiH44CB77yMQUnDqQoKLeWPo+aSre+8mvCfmIDkuIDvvKHjgIfkuIDvu7/CoAoKCg=="
+   },
+   "outputs": {},
+   "stdout": "11 字（不含方括号占位），约 2.2–2.4 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 27",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "CS0g5Y+j5pKt77yaHMKg6LGG5YyFIOOAjVvjgIzigJTigJQKLSDlj6Pmkq3vvJoqKsKFKiDpooTnrpfpv79hZ2VudO+8oeKAlOKAlArDnMKgW+aMieWIhuaUr++8mkFd4oCU4oCUMwrwn5iA44CH77yf5bel5pyf"
+   },
+   "outputs": {},
+   "stdout": "10 字（不含方括号占位），约 2.0–2.2 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 28",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "ICAtIOWPo+aSre+8iOW8gOWcuu+8ie+8mumBv+WdkcKg6Zeo5bqXKiocCg=="
+   },
+   "outputs": {},
+   "stdout": "4 字（不含方括号占位），约 0.8–0.9 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 count --file 29",
+   "argv": [
+    "count",
+    "--file",
+    "b.md"
+   ],
+   "files": {
+    "b.md": "LeWPo+aSre+8miJhZ2VudAoxMOS4h2FnZW50W+aMieWIhuaUr++8mkFd5oyJ5YiG5pSv77yMCi0g5Y+j5pKt77ya6aKE566X77yhIlvosYbljIXvvIxBSQoKCiAgLSDlj6Pmkq3vvIjlvIDlnLrvvInvvJrmjInliIbmlK8cW+eUu+mdou+8mumXqOWktF3vvJDpooTnrpc="
+   },
+   "outputs": {},
+   "stdout": "16 字（不含方括号占位），约 3.2–3.6 秒\n",
+   "code": 0
+  },
+  {
+   "name": "随机 compare 0",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "6L+Z5LiA5q2l5pyA5a655piT6KKr5Z2R77yB5L2g55+l6YGT5Li65LuA5LmI5ZCX77yfIA==",
+    "b.md": "ICAtIOWPo+aSre+8iOW8gOWcuu+8ie+8muS9oOefpemBk+S4uuS7gOS5iCoq5ZCX77yfDQotIOeUu+mdou+8muS9oOefpemBk+S4uuS7gOS5iOWQl+mUmei/meS4gOatpeacgOWuueaYk+iiq+WdkemUmQ0KICAtIOWPo+aSre+8iOW8gOWcuu+8ie+8mgnosYbljIV477yB4oCU4oCUDQot5Y+j5pKt77ya6L+Z5LiA5q2l5pyA5a655piT6KKr5Z2R77yBDQoJLSDlj6Pmkq3vvJrmjInliIbmlK/vvKHjgIAyMDI244CHw6kK"
+   },
+   "outputs": {},
+   "stdout": "不一致：豆包x！\n不一致：——\n2 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 1",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5YWI55yL5ZCI5ZCM5YaN5LuY6ZKx44CCCuS7iuWkqeivtOS4ieS7tuS6i+OAgiDkvaDnn6XpgZPkuLrku4DkuYjlkJfvvJ8qKui/meS4gOatpeacgOWuueaYk+iiq+Wdke+8gQroo4Xkv67pooTnrpfopoHnlZnkuKTmiJDjgIIK",
+    "b.md": "44CALSDlj6Pmkq3vvJrku4rlpKnor7TkuInku7bkuovjgIIKLSDlj6Pmkq3vvJroo4Xkv67pooTnrpfopoHnlZnkuKTmiJDjgIIKCS0g5Y+j5pKt77ya6YG/5Z2R44CNCiog5Y+j5pKt77ya5LuK5aSp6K+05LiJ44CA5Lu25LqL44CC5L2g55+l6YGT5Li65LuA5LmI5ZCX77yf77yI5pyJ5LuL5YWl5pe277ya5aSa6K+05LiA5Y+l44CC77yJCg=="
+   },
+   "outputs": {},
+   "stdout": "不一致：避坑」\n1 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 2",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5YWI55yL5ZCI5ZCM5YaN5LuY6ZKx44CC5LiL5pyf6K6y6YCJ5Z2A44CCCuW3peacn+S4gOiIrOWbm+WNgeS6lOWkqeOAggrov5nkuIDmraXmnIDlrrnmmJPooqvlnZHvvIEqKuesrOS4gO+8jOWIq+S5seS5sOiuvuWkh++8gSoq",
+    "b.md": "LSDlj6Pmkq3vvJrkuIvmnJ/orrLpgInjgI3lnYDjgILlhYjnnIvlkIjlkIzlho3ku5jpkrHjgILnrKzkuIDvvIzliKvkubHkubDorr7lpIfvvIEKLSDlj6Pmkq3vvIhBIOWIhuaUr++8ie+8muesrOS4gO+8jOWIq+S5seS5sOiuvuWkh++8ge+8iOWmguaciemcgOimge+8ieW3peacn+S4gOiIrOWbm+WNgeS6lOWkqeOAguS4i+acn+iusumAieWdgOOAgu+8iOWmguaciemcgOimge+8iQotIOWPo+aSre+8iEEg5YiG5pSv77yJ77ya5LiL5pyf6K6y6YCJ5Z2A4oCU4oCUW+aMieWIhuaUr++8mkFdCi0g5Y+j5pKt77yaMjAyNuOAjQotIOeUu+mdou+8mui/meS4gOatpeacgOWuueaYk+iiq+Wdke+8geS4i+acn+OAjeiusumAieWdgOOAggo="
+   },
+   "outputs": {},
+   "stdout": "不一致：下期讲选址——\n不一致：2026」\n2 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 3",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "56ys5LiA77yM5Yir5Lmx5Lmw6K6+5aSH77yBIOS4i+acn+iusumAieWdgOOAggroo4Xkv67pooTnrpfopoHnlZnkuKTmiJDjgIIg5bel5pyf5LiA6Iis5Zub5Y2B5LqU5aSp44CCIA==",
+    "b.md": "LeWPo+aSre+8muKAlOKAlOOAjAogIC0g5Y+j5pKt77yI5byA5Zy677yJ77ya77yB44CBCiAgLSDlj6Pmkq3vvIjlvIDlnLrvvInvvJrlhYjor7TvvJrmjInliIbmlK/mnaUKKiDlj6Pmkq3vvJpBSe+8kF0zCiAgLSDlj6Pmkq3vvIjlvIDlnLrvvInvvJroo4Xkv67pooTnrpfopoHnlZnkuKTmiJDjgILkuIvmnJ/orrLpgInlnYDjgILnrKzkuIDvvIzliKvkubHkubDorr7lpIfvvIEK"
+   },
+   "outputs": {},
+   "stdout": "不一致：——「\n不一致：、\n2 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 4",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "56ys5LiA77yM5Yir5Lmx5Lmw6K6+5aSH77yBKirkuIvmnJ/orrLpgInlnYDjgIIqKuW3peacn+S4gOiIrOWbm+WNgeS6lOWkqeOAggrorrDkvY/ov5nkuInkuKrmlbDlrZfjgIIqKuWFiOeci+WQiOWQjOWGjeS7mOmSseOAgiA=",
+    "b.md": "LSDlj6Pmkq3vvJrnrKzkuIDvvIzliKvkubHkubDorr7lpIfvvIHjgIDkuIvmnJ/orrLpgInlnYDjgILvvIjlpoLmnInpnIDopoHvvInlhYjnnIvlkIjlkIzlho3ku5jpkrHjgIINCi3lj6Pmkq3vvJrorrDkvY/ov5nkuInkuKrmlbDjgIDlrZfjgIINCi0g5Y+j5pKt77ya5bel5pyf5LiA6Iis5Zub5Y2B5LqU5aSp44CC5YWI55yL5ZCI5ZCM5YaN5LuY6ZKx44CCDQotIOeUu+mdou+8muW3peacn+S4gOiIrOWbm+WNgeS6lOWkqeOAguS4i+acn+iusumAieWdgOOAguiusOS9j+i/meS4ieS4quaVsOWtl+OAgu+8iOacieS7i+WFpeaXtu+8muWkmuivtOS4gOWPpeOAgu+8iQ0KLSDnlLvpnaLvvJrlt6XmnJ/kuIAqKuiIrOWbm+WNgeS6lOWkqeOAggo="
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  },
+  {
+   "name": "随机 compare 5",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "56ys5LiA77yM5Yir5Lmx5Lmw6K6+5aSH77yBIEFJIOiDveW4ruS9oOWGmeaWueahiOOAggo=",
+    "b.md": "ICAtIOWPo+aSre+8iOW8gOWcuu+8ie+8muesrOS4gO+8jOWIq+S5seS5sOiuvuWkh++8ge+8iOacieS7i+WFpeaXtu+8muWkmuivtOS4gOWPpeOAgu+8iUFJIOiDveW4ruS9oOWGmeaWueOAgOahiOOAgg0KLSDnlLvpnaLvvJrnrKzkuIDvvIzliKvkubHkubDorr7lpIfvvIHvvIjmnInku4vlhaXml7bvvJrlpJror7TkuIDlj6XjgILvvIkNCi0g55S76Z2i77yaQUkg6IO95biu5L2g5YaZ5pa55qGI4oCU4oCUW+aMieWIhuaUr++8mkFd56ys5LiA77yM5Yir4oCc5Lmx5Lmw6K6+5aSH77yBDQogIC0g5Y+j5pKt77yI5byA5Zy677yJ77yaXemihOeul1vnlLvpnaLvvJrpl6jlpLRdMjAyNioqCg=="
+   },
+   "outputs": {},
+   "stdout": "不一致：]预算[画面：门头]2026**\n1 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 6",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "56ys5LiA77yM5Yir5Lmx5Lmw6K6+5aSH77yBCuS9oOefpemBk+S4uuS7gOS5iOWQl++8nwrlt6XmnJ/kuIDoiKzlm5vljYHkupTlpKnjgIIqKui/meS4gOatpeacgOWuueaYk+iiq+Wdke+8gSoq6KOF5L+u6aKE566X6KaB55WZ5Lik5oiQ44CC",
+    "b.md": "LeWPo+aSre+8mui/meS4gOOAjeatpeacgOWuueaYk+iiq+Wdke+8geesrOS4gO+8jOWIq+S5seS5sOiuvuWkh++8ge+8iOWmguaciemcgOimge+8iQrjgIAtIOWPo+aSre+8muesrOS4gO+8jOWIq+S5seS5sCoq6K6+5aSH77yBCi3lj6Pmkq3vvJrmjInliIbmlK8gQiDor7QK"
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  },
+  {
+   "name": "随机 compare 7",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5YWI55yL5ZCI5ZCM5YaN5LuY6ZKx44CCKirku4rlpKnor7TkuInku7bkuovjgIIg6L+Z5LiA5q2l5pyA5a655piT6KKr5Z2R77yBIOiusOS9j+i/meS4ieS4quaVsOWtl+OAggrkvaDnn6XpgZPkuLrku4DkuYjlkJfvvJ8qKg==",
+    "b.md": "CS0g5Y+j5pKt77ya5oyJ5YiG5pSvIEIg6K+0Cg=="
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  },
+  {
+   "name": "随机 compare 8",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5YWI55yL5ZCI5ZCM5YaN5LuY6ZKx44CCCuS4i+acn+iusumAieWdgOOAgiA=",
+    "b.md": "LSDlj6Pmkq3vvIhBIOWIhuaUr++8ie+8muS4i+acn+iusumAieWdgOOAgu+8iOWmguaciemcgOimge+8ieWFiOeci+WQiOWQjOWGjeOAjOS7mOmSseOAggo="
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  },
+  {
+   "name": "随机 compare 9",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5YWI55yL5ZCI5ZCM5YaN5LuY6ZKx44CC5bel5pyf5LiA6Iis5Zub5Y2B5LqU5aSp44CC",
+    "b.md": "LeWPo+aSre+8muWFiOeci+WQiOWQjOWGjeS7mOmSseOAjeOAgg0K44CALSDlj6Pmkq3vvJrlt6XmnJ/kuIDoiKzlm5vljYHkupTlpKnjgIIqKuWFiOeci+WQiOWQjOWGjeS7mOOAjOmSseOAgg0KLSDlj6Pmkq3vvJrlhYjnnIvlkIgg5ZCM5YaN5LuY6ZKx44CC5bel6ZSZ5LiA6Iis5Zub5Y2B5LqU5aSp44CCDQrjgIAtIOWPo+aSre+8mgnigJTigJTlt6XmnJ/vu7/kuIAqKgo="
+   },
+   "outputs": {},
+   "stdout": "不一致：工错一般四十五天。\n不一致：——工期﻿一**\n2 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 10",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "6L+Z5LiA5q2l5pyA5a655piT6KKr5Z2R77yBIOS4i+acn+iusumAieWdgOOAgg==",
+    "b.md": "ICAtIOWPo+aSre+8iOW8gOWcuu+8ie+8muS4i+acn+iusumAieWdgOKAlOKAlFvmjInliIbmlK/vvJpBXQ0KLSDnlLvpnaLvvJrkuIvmnJ/orrLpgInigJzlnYDjgIINCuOAgC0g5Y+j5pKt77ya6L+Z5LiA5q2l5pyA5a656ZSZ6KKr5Z2R77yB5LiL5pyf6K6y6YCJ5Z2A44CCDQotIOeUu+mdou+8muaMieWIhuaUryBCIOivtA0KICAtIOWPo+aSre+8iOW8gOWcuu+8ie+8muWFiOivtO+8muaMieWIhuaUr+adpQo="
+   },
+   "outputs": {},
+   "stdout": "不一致：下期讲选址——\n不一致：这一步最容错被坑！\n2 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 11",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5LuK5aSp6K+05LiJ5Lu25LqL44CCKirorrDkvY/ov5nkuInkuKrmlbDlrZfjgIIqKuijheS/rumihOeul+imgeeVmeS4pOaIkOOAgiDlt6XmnJ/kuIDoiKzlm5vljYHkupTlpKnjgIIg",
+    "b.md": "44CALSDlj6Pmkq3vvJrorrDkvY/ov5nkuInkuKrmlbDlrZcg44CCDQot5Y+j5pKt77ya44CBIhwK"
+   },
+   "outputs": {},
+   "stdout": "不一致：、\"\n1 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 12",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "6L+Z5LiA5q2l5pyA5a655piT6KKr5Z2R77yBIOWFiOeci+WQiOWQjOWGjeS7mOmSseOAggo=",
+    "b.md": "CS0g5Y+j5pKt77ya44CCW+WBnOmhv13jgI3vvIzlt6XmnJ/vvIFhZ2VudAotIOWPo+aSre+8mum/vwrjgIAtIOWPo+aSre+8muWFiOeci+KAnOWQiOWQjOWGjeS7mOmSseOAgui/meS4gOatpeacgOWuueaYk+iiq+Wdke+8gQotIOeUu+mdou+8muWFiOmUmeWQiOWQjOWGjeS7mOmSseOAgui/meS4gOatpeacgOWuueaYk+iiq+Wdke+8gQo="
+   },
+   "outputs": {},
+   "stdout": "不一致：[停顿]」，工期！\n不一致：agent\n不一致：鿿\n3 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 13",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "56ys5LiA77yM5Yir5Lmx5Lmw6K6+5aSH77yBIOW3peacn+S4gOiIrOWbm+WNgeS6lOWkqeOAggrku4rlpKnor7TkuInku7bkuovjgIIK5YWI55yL5ZCI5ZCM5YaN5LuY6ZKx44CCCg==",
+    "b.md": "CS0g5Y+j5pKt77ya56ys5LiA77yM5Yir5Lmx5Lmw6K6+44CM5aSH77yB5bel5pyf5LiA6Iis5Zub5Y2B5LqU5aSp44CC77yI5pyJ5LuL5YWl5pe277ya5aSa6K+05LiA5Y+l44CC77yJDQogIC0g5Y+j5pKt77yI5byA5Zy677yJ77ya5bel5pyf5LiA6Iis5Zub5Y2B5LqU5aSp44CC5YWI55yL5ZCI5ZCM5YaN5LuYKirpkrHjgIINCgktIOWPo+aSre+8muW3peacn+S4gOiIrOWbm+WNgeS6lOWkqeKAlOKAlFvmjInliIbmlK/vvJpBXQ0KLSDlj6Pmkq3vvIhBIOWIhuaUr++8ie+8mu+7v+OAjOKAnOOAhxwNCi0g5Y+j5pKt77ya5YWI55yL5ZCI6ZSZ5YaN5LuY6ZKx44CCCg=="
+   },
+   "outputs": {},
+   "stdout": "不一致：工期一般四十五天——\n不一致：﻿「“〇\n不一致：先看合错再付钱。\n3 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 14",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "QUkg6IO95biu5L2g5YaZ5pa55qGI44CCIOiusOS9j+i/meS4ieS4quaVsOWtl+OAggrkuIvmnJ/orrLpgInlnYDjgIIg5LuK5aSp6K+05LiJ5Lu25LqL44CC5bel5pyf5LiA6Iis5Zub5Y2B5LqU5aSp44CCKio=",
+    "b.md": "LSDlj6Pmkq3vvJrku4rlpKnor7TjgIDkuInku7bkuovjgILkuIvmnJ/orrLpgInlnYDigJTigJRb5oyJ5YiG5pSv77yaQV3orrDkvY/ov5nkuIkqKuS4quaVsOWtl+OAggoqIOWPo+aSre+8muiusOS9j+i/meS4ieS4quaVsOWtl+OAgioq5bel5pyf5LiA6Iis5Zub5Y2B5LqU5aSp4oCU4oCUW+aMieWIhuaUr++8mkFd5LiL5pyf6K6y6YCJ5Z2A6ZSZCi3lj6Pmkq3vvJrku4rlpKnor7TkuInku7bkuosg44CC6K6w5L2P6L+Z5LiJ5Liq5pWw5a2X44CCCi0g5Y+j5pKt77yIQSDliIbmlK/vvInvvJrku4rlpKnor7TkuInku7bkuovjgILlt6XmnJ/kuIDplJnlm5vljYHkupTlpKnjgIIKLSDlj6Pmkq3vvIhBIOWIhuaUr++8ie+8mumihOeulwo="
+   },
+   "outputs": {},
+   "stdout": "不一致：下期讲选址——记住这三**个数字。\n不一致：工期一错四十五天。\n不一致：预算\n3 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 15",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "QUkg6IO95biu5L2g5YaZ5pa55qGI44CCKirorrDkvY/ov5nkuInkuKrmlbDlrZfjgIIK5L2g55+l6YGT5Li65LuA5LmI5ZCX77yfIA==",
+    "b.md": "CS0g5Y+j5pKt77ya6K6w5L2P6L+Z5LiJ5Liq5pWw5a2X44CCQUkg6IO95biu5L2g5YaZ5pa55qGI44CC5L2g55+l6YGT5Li65LuA5LmI5ZCX77yfCg=="
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  },
+  {
+   "name": "随机 compare 16",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5L2g55+l6YGT5Li65LuA5LmI5ZCX77yfKirkuIvmnJ/orrLpgInlnYDjgIIK",
+    "b.md": "LSDlj6Pmkq3vvIhBIOWIhuaUr++8ie+8muS9oOefpemBk+S4uuS7gOS5iOWQl++8n++8iOWmguaciemcgOimge+8iQ0KLSDlj6Pmkq3vvJrkuIvmnJ/orrLpgInlnYDjgILvvIjmnInku4vlhaXml7bvvJrlpJror7TkuIDlj6XjgILvvInkvaDnn6XpgZPjgI3kuLrku4DkuYjlkJfvvJ8NCi3lj6Pmkq3vvJrkvaDnn6XpgZPkuLrku4DkuYjlkJfvvJ8K"
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  },
+  {
+   "name": "随机 compare 17",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5YWI55yL5ZCI5ZCM5YaN5LuY6ZKx44CCKirku4rlpKnor7TkuInku7bkuovjgIIg6KOF5L+u6aKE566X6KaB55WZ5Lik5oiQ44CCCuS4i+acn+iusumAieWdgOOAggrnrKzkuIDvvIzliKvkubHkubDorr7lpIfvvIEK",
+    "b.md": "LSDnlLvpnaLvvJpb5oyJ5YiG5pSv77yaQV1b5YGc6aG/XeKAnem/v8Oc6LGG5YyF6b+/DQoqIOWPo+aSre+8mjPlt6XmnJ/jgI0NCiog5Y+j5pKt77ya5LuK5aSp6K+05LiJ5Lu25LqL44CC6KOF5L+u6aKE566X6KaB55WZ5Lik5oiQ44CC77yI5pyJ5LuL5YWl5pe277ya5aSa6K+05LiA5Y+l44CC77yJ5LiL5pyf6K6y6YCJ5Z2A4oCU4oCUW+aMieWIhuaUr++8mkFdDQotIOWPo+aSre+8iEEg5YiG5pSv77yJ77yaeDPigJ0xMOS4h1vlgZzpob9d77yhDQrjgIAtIOWPo+aSre+8muS7iuWkqeivtOS4ieS7tuS6i+OAgu+8iOaIlu+8muaNouS4quivtOazleOAgu+8iQo="
+   },
+   "outputs": {},
+   "stdout": "不一致：x3”10万[停顿]Ａ\n1 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 18",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5bel5pyf5LiA6Iis5Zub5Y2B5LqU5aSp44CCKirkuIvmnJ/orrLpgInlnYDjgILnrKzkuIDvvIzliKvkubHkubDorr7lpIfvvIHov5nkuIDmraXmnIDlrrnmmJPooqvlnZHvvIEK5L2g55+l6YGT5Li65LuA5LmI5ZCX77yf",
+    "b.md": "LeWPo+aSre+8mjEw5LiHCi0g5Y+j5pKt77yIQSDliIbmlK/vvInvvJrlt6XmnJ/kuIDoiKzlm5vljYHkupTlpKnjgILkuIvmnJ/orrLpgInlnYDjgIIK44CALSDlj6Pmkq3vvJrkuIvmnJ/orrLpgInlnYDigJTigJRb5oyJ5YiG5pSv77yaQV3nrKzkuIDvvIzliKvkubHkubDorr7lpIfvvIHlt6XmnJ/kuIDoiKzlm5vljYHkupTlpKnjgIIK"
+   },
+   "outputs": {},
+   "stdout": "不一致：10万\n不一致：下期讲选址——第一，别乱买设备！\n2 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 19",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5LuK5aSp6K+05LiJ5Lu25LqL44CCQUkg6IO95biu5L2g5YaZ5pa55qGI44CCKio=",
+    "b.md": "ICAtIOWPo+aSre+8iOW8gOWcuu+8ie+8mkFJ6ZSZ6IO95biu5L2g5YaZ5pa55qGI44CCCg=="
+   },
+   "outputs": {},
+   "stdout": "不一致：AI错能帮你写方案。\n1 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 20",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "56ys5LiA77yM5Yir5Lmx5Lmw6K6+5aSH77yBCuW3peacn+S4gOiIrOWbm+WNgeS6lOWkqeOAgiDoo4Xkv67pooTnrpfopoHnlZnkuKTmiJDjgIIK6L+Z5LiA5q2l5pyA5a655piT6KKr5Z2R77yBIOS7iuWkqeivtOS4ieS7tuS6i+OAgg==",
+    "b.md": "LSDlj6Pmkq3vvJrku4rlpKnor7TkuInku7bkuovjgILnrKzkuIDvvIzliKvkubHkubDorr7lpIfvvIEK"
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  },
+  {
+   "name": "随机 compare 21",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5LiL5pyf6K6y6YCJ5Z2A44CCCuesrOS4gO+8jOWIq+S5seS5sOiuvuWkh++8geWFiOeci+WQiOWQjOWGjeS7mOmSseOAgioqQUkg6IO95biu5L2g5YaZ5pa55qGI44CCKio=",
+    "b.md": "LSDlj6Pmkq3vvIhBIOWIhuaUr++8ie+8muesrOS4gO+8jOWIq+S5seS5sOiuvuWkh++8gUFJIOiDveW4ruKAneS9oOWGmeaWueahiOOAgg0KKiDlj6Pmkq3vvJrkuIvmnJ/orrLpgInlnYDjgILigJzlhYjnnIvlkIjlkIzlho3ku5jpkrHjgIINCi0g5Y+j5pKt77yIQSDliIbmlK/vvInvvJrkuIvmnJ/orrLpgInlnYDjgILlhYjnnIsi5ZCI5ZCM5YaN5LuY6ZKx44CC56ys5LiA77yM5Yir5Lmx5Lmw6K6+5aSH77yBCg=="
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  },
+  {
+   "name": "随机 compare 22",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5LuK5aSp6K+05LiJ5Lu25LqL44CC5YWI55yL5ZCI5ZCM5YaN5LuY6ZKx44CCCuS9oOefpemBk+S4uuS7gOS5iOWQl++8nyBBSSDog73luK7kvaDlhpnmlrnmoYjjgIIK6KOF5L+u6aKE566X6KaB55WZ5Lik5oiQ44CCIA==",
+    "b.md": "KiDlj6Pmkq3vvJpBSVvmjInliIbmlK/vvJpBXeKAnEFJ5bel5pyf8J+YgAo="
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  },
+  {
+   "name": "随机 compare 23",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5LiL5pyf6K6y6YCJ5Z2A44CCIOijheS/rumihOeul+imgeeVmeS4pOaIkOOAgiDnrKzkuIDvvIzliKvkubHkubDorr7lpIfvvIEg",
+    "b.md": "ICAtIOWPo+aSre+8iOW8gOWcuu+8ie+8muijheS/rumihCDnrpfopoHnlZnkuKTmiJDjgIIKICAtIOWPo+aSre+8iOW8gOWcuu+8ie+8mumBv+WdkQogIC0g5Y+j5pKt77yI5byA5Zy677yJ77ya5LiL5pyf6K6y4oCd6YCJ5Z2A44CC56ys5LiA77yM5Yir5Lmx5Lmw6K6+5aSH77yB6KOFIuS/rumihOeul+imgeeVmeS4pOaIkOOAggogIC0g5Y+j5pKt77yI5byA5Zy677yJ77ya6KOF5L+u6aKE566X6KaB55WZ5Lik5oiQ44CC5LiL44CA5pyf6K6y6YCJ5Z2A44CC56ys5LiA77yM5Yir5Lmx5Lmw6K6+5aSH77yBCi3lj6Pmkq3vvJrnrKzkuIDvvIzplJnkubHkubDorr7lpIfvvIEK"
+   },
+   "outputs": {},
+   "stdout": "不一致：避坑\n不一致：第一，错乱买设备！\n2 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 24",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "QUkg6IO95biu5L2g5YaZ5pa55qGI44CCKirorrDkvY/ov5nkuInkuKrmlbDlrZfjgIIqKuesrOS4gO+8jOWIq+S5seS5sOiuvuWkh++8gSDoo4Xkv67pooTnrpfopoHnlZnkuKTmiJDjgII=",
+    "b.md": "44CALSDlj6Pmkq3vvJrnrKwi5LiA77yM5Yir5Lmx5Lmw6K6+5aSH77yB6KOF5L+u6aKE566X6KaB55WZ5Lik5oiQ44CC77yI5pyJ5LuL5YWl5pe277ya5aSa6K+05LiA5Y+l44CC77yJQUkg6IO944CA5biu5L2g5YaZ5pa55qGI44CCCi0g5Y+j5pKt77yaMTDkuIcK"
+   },
+   "outputs": {},
+   "stdout": "不一致：10万\n1 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 25",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "56ys5LiA77yM5Yir5Lmx5Lmw6K6+5aSH77yBKiroo4Xkv67pooTnrpfopoHnlZnkuKTmiJDjgIIg5LuK5aSp6K+05LiJ5Lu25LqL44CCCg==",
+    "b.md": "44CALSDlj6Pmkq3vvJpBSeijheS/ruW3peacnwo="
+   },
+   "outputs": {},
+   "stdout": "不一致：AI装修工期\n1 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 26",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "6K6w5L2P6L+Z5LiJ5Liq5pWw5a2X44CCQUkg6IO95biu5L2g5YaZ5pa55qGI44CCKirkuIvmnJ/orrLpgInlnYDjgILlt6XmnJ/kuIDoiKzlm5vljYHkupTlpKnjgII=",
+    "b.md": "44CALSDlj6Pmkq3vvJrkuIvplJnorrLpgInlnYDjgILlt6XmnJ/kuIDoiKzlm5vljYHkupTlpKnjgILorrDkvY/ov5nkuInkuKrmlbDlrZfjgIIKCS0g5Y+j5pKt77ya5LiL5pyf6K6y6YCJ5Z2A44CC77yI5aaC5pyJ6ZyA6KaB77yJCuOAgC0g5Y+j5pKt77yaQUkg6IO95biu5L2g5YaZ5pa55qGI4oCU4oCUW+aMieWIhuaUr++8mkFdCg=="
+   },
+   "outputs": {},
+   "stdout": "不一致：下错讲选址。\n不一致：AI 能帮你写方案——\n2 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 27",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "6KOF5L+u6aKE566X6KaB55WZ5Lik5oiQ44CCIOi/meS4gOatpeacgOWuueaYk+iiq+Wdke+8gSDorrDkvY/ov5nkuInkuKrmlbDlrZfjgIIqKuS9oOefpemBk+S4uuS7gOS5iOWQl++8n+S4i+acn+iusumAieWdgOOAgg==",
+    "b.md": "LSDlj6Pmkq3vvJrorrDkvY/ov5nkuInkuKrmlbDlrZfjgIINCi0g5Y+j5pKt77ya6KOF5L+u6aKE566X6KaB55WZ5Lik5oiQ6ZSZIOiusOS9j+i/meS4ieS4quaVsOWtl+OAguS9oOefpemBk+S4uuS7gOS5iOWQl++8nwo="
+   },
+   "outputs": {},
+   "stdout": "不一致：装修预算要留两成错 记住这三个数字。\n1 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 28",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "6L+Z5LiA5q2l5pyA5a655piT6KKr5Z2R77yBKirlhYjnnIvlkIjlkIzlho3ku5jpkrHjgIIK5LuK5aSp6K+05LiJ5Lu25LqL44CCCuesrOS4gO+8jOWIq+S5seS5sOiuvuWkh++8gQ==",
+    "b.md": "LSDlj6Pmkq3vvIhBIOWIhuaUr++8ie+8mumUmeWkqeivtOS4ieS7tuS6i+OAguWFiOeci+WQiOOAjeWQjOWGjeS7mOmSseOAguesrOS4gO+8jOWIq+S5seS5sOiuvuWkh++8gQo="
+   },
+   "outputs": {},
+   "stdout": "不一致：错天说三件事。\n1 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 29",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5bel5pyf5LiA6Iis5Zub5Y2B5LqU5aSp44CC5L2g55+l6YGT5Li65LuA5LmI5ZCX77yfIOS7iuWkqeivtOS4ieS7tuS6i+OAggpBSSDog73luK7kvaDlhpnmlrnmoYjjgIIg5YWI55yL5ZCI5ZCM5YaN5LuY6ZKx44CCKio=",
+    "b.md": "44CALSDlj6Pmkq3vvJoqKjMyMDI2w5zjgI0cDQogIC0g5Y+j5pKt77yI5byA5Zy677yJ77ya5bel5pyf5LiA6Iis5Zub5Y2B5LqU5aSp4oCc44CC5L2g55+l6YGT5Li65LuA5LmI5ZCX77yfQUkg6IO95biu5L2g5YaZ5pa55qGI44CCDQrjgIAtIOWPo+aSre+8mvCfmIDpooTnrpfvvJ9hZ2VudOOAje+7vxwNCi0g5Y+j5pKt77ya5YWI55yL5ZCI5ZCM5YaN5LuY6ZKx4oCc44CCCg=="
+   },
+   "outputs": {},
+   "stdout": "不一致：**32026Ü」\n不一致：😀预算？\n不一致：agent」﻿\n3 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 30",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5YWI55yL5ZCI5ZCM5YaN5LuY6ZKx44CCQUkg6IO95biu5L2g5YaZ5pa55qGI44CCCuS4i+acn+iusumAieWdgOOAggroo4Xkv67pooTnrpfopoHnlZnkuKTmiJDjgIIg6K6w5L2P6L+Z5LiJ5Liq5pWw5a2X44CCIA==",
+    "b.md": "LeWPo+aSre+8muijheS/rumihOeul+imgeeVmeS4pOaIkOOAggo="
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  },
+  {
+   "name": "随机 compare 31",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5bel5pyf5LiA6Iis5Zub5Y2B5LqU5aSp44CCKipBSSDog73luK7kvaDlhpnmlrnmoYjjgILoo4Xkv67pooTnrpfopoHnlZnkuKTmiJDjgIIg5L2g55+l6YGT5Li65LuA5LmI5ZCX77yfKirov5nkuIDmraXmnIDlrrnmmJPooqvlnZHvvIEK",
+    "b.md": "44CALSDlj6Pmkq3vvJrov5nkuIDmraXmnIDlrrnmmJPooqvlnZHvvIHkvaDnn6XpgZPkuLrku4DkuYjlkJfvvJ8KCS0g5Y+j5pKt77ya6L+Z5LiA5q2l5pyA5a655piT6KKr5Z2R77yB44CA5L2g55+l6YGT5Li65LuA5LmI5ZCX77yfQUkg6IO95biu5L2g5YaZ5pa55qGI44CCCgktIOWPo+aSre+8muijheS/rumihOeul+imgeOAjOeVmeS4pOaIkOOAgkFJIOiDveW4ruS9oOWGmeaWueahiOOAguW3peacnyoq5LiA6Iis5Zub5Y2B5LqU5aSp44CCCi0g55S76Z2i77yaw6kz6KOF5L+u6LGG5YyF4oCdw5wKLSDlj6Pmkq3vvIhBIOWIhuaUr++8ie+8muKAnOOAjVvnlLvpnaLvvJrpl6jlpLRdCg=="
+   },
+   "outputs": {},
+   "stdout": "不一致：“」[画面：门头]\n1 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 32",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5YWI55yL5ZCI5ZCM5YaN5LuY6ZKx44CC56ys5LiA77yM5Yir5Lmx5Lmw6K6+5aSH77yBCui/meS4gOatpeacgOWuueaYk+iiq+Wdke+8gQo=",
+    "b.md": "44CALSDlj6Pmkq3vvJpb44CA6Zeo5bqXWyoqDQrjgIAtIOWPo+aSre+8mui/meS4gOatpeacgOWuueaYk+iiq+Wdke+8ge+8iOaIlu+8muaNouS4quivtOazleOAgu+8iQ0KLSDnlLvpnaLvvJrnrKzkuIDvvIzliKvkubHkubDorr7lpIfvvIHplJnnnIvlkIjlkIzlho3ku5jpkrHjgIINCiAgLSDlj6Pmkq3vvIjlvIDlnLrvvInvvJrnrKzkuIDvvIzliKvkubHkubDorr7igJ3lpIfvvIHov5nkuIDmraXmnIDlrrnmmJPooqvlnZHvvIHlhYjnnIvlkIjlkIzlho3ku5jpkrHjgIIgDQotIOWPo+aSre+8iEEg5YiG5pSv77yJ77ya5YWI55yL5ZCI5ZCM5YaN5LuY6ZKx44CC77yI5aaC5pyJ6ZyA6KaB77yJCg=="
+   },
+   "outputs": {},
+   "stdout": "不一致：[　门店[**\n1 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 33",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "6K6w5L2P6L+Z5LiJ5Liq5pWw5a2X44CCCuW3peacn+S4gOiIrOWbm+WNgeS6lOWkqeOAggrku4rlpKnor7TkuInku7bkuovjgIIK",
+    "b.md": "ICAtIOWPo+aSre+8iOW8gOWcuu+8ie+8muS7iuWkqeivtOS4ieS7tuS6i+OAguiusOS9j+i/meS4ieS4quaVsOWtl+OAguW3peacn+S4gOmUmeWbm+WNgeS6lOWkqeOAgg0KKiDlj6Pmkq3vvJrosYbljIXpv7/jgIzvvJDChVvnlLvpnaLvvJrpl6jlpLRdDQrjgIAtIOWPo+aSre+8muS7iuWkqeivtOS4ieS7tuS6i+KAlOKAlFvmjInliIbmlK/vvJpBXeW3peacn+S4gOiIrOWbm+WNgeS6lOWkqeKAneOAggo="
+   },
+   "outputs": {},
+   "stdout": "不一致：工期一错四十五天。\n不一致：今天说三件事——工期一般四十五天”。\n2 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 34",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5YWI55yL5ZCI5ZCM5YaN5LuY6ZKx44CCKirnrKzkuIDvvIzliKvkubHkubDorr7lpIfvvIHku4rlpKnor7TkuInku7bkuovjgIIg5bel5pyf5LiA6Iis5Zub5Y2B5LqU5aSp44CC6KOF5L+u6aKE566X6KaB55WZ5Lik5oiQ44CCKio=",
+    "b.md": "KiDlj6Pmkq3vvJrlhYjnnIvlkIjlkIzlho3ku5jigJzpkrHjgILoo4Xkv67pooTnrpfopoHnlZnkuKTmiJDplJnku4rlpKnor7TkuInku7bkuovjgILvvIjmiJbvvJrmjaLkuKror7Tms5XjgILvvIkK"
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  },
+  {
+   "name": "随机 compare 35",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5YWI55yL5ZCI5ZCM5YaN5LuY6ZKx44CCIOiusOS9j+i/meS4ieS4quaVsOWtl+OAgkFJIOiDveW4ruS9oOWGmeaWueahiOOAggrkuIvmnJ/orrLpgInlnYDjgIIK",
+    "b.md": "CS0g5Y+j5pKt77ya5YWI55yL5ZCI5ZCM5YaN5LuY44CM6ZKx44CCQUkg6IO95biu5L2g5YaZ5pa55qGI44CCCg=="
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  },
+  {
+   "name": "随机 compare 36",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5L2g55+l6YGT5Li65LuA5LmI5ZCX77yfIOiusOS9j+i/meS4ieS4quaVsOWtl+OAggo=",
+    "b.md": "CS0g5Y+j5pKt77ya5L2g55+l6YGT5Li65LuA5LmI5ZCX6ZSZCi0g5Y+j5pKt77ya5L2g55+l6YGT5Li65LuA5LmI5ZCX77yf77yI5oiW77ya5o2i5Liq6K+05rOV44CC77yJ6K6w5L2P6L+Z5LiJ5Liq6ZSZ5a2X44CCCg=="
+   },
+   "outputs": {},
+   "stdout": "不一致：你知道为什么吗错\n1 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 37",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "5bel5pyf5LiA6Iis5Zub5Y2B5LqU5aSp44CCKiroo4Xkv67pooTnrpfopoHnlZnkuKTmiJDjgIIg5LiL5pyf6K6y6YCJ5Z2A44CC",
+    "b.md": "CS0g5Y+j5pKt77ya5bel5pyf5LiA6Iis5Zub5Y2B5LqU5aSp44CCCgktIOWPo+aSre+8muijheS/rumihOeul+imgeeVmeS4pOaIkOOAggo="
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  },
+  {
+   "name": "随机 compare 38",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "QUkg6IO95biu5L2g5YaZ5pa55qGI44CCCuiusOS9j+i/meS4ieS4quaVsOWtl+OAggrnrKzkuIDvvIzliKvkubHkubDorr7lpIfvvIEqKg==",
+    "b.md": "44CALSDlj6Pmkq3vvJpb44CB4oCU4oCU6aKE566X44CN6aKE566XDQot5Y+j5pKt77ya56ys5LiA77yM5Yir5Lmx5Lmw6K6+5aSH77yBQUkg6IO95biu5L2g5YaZ5pa55qGI44CC6K6w5L2P6L+Z5LiJ5Liq44CM5pWw5a2X44CCCg=="
+   },
+   "outputs": {},
+   "stdout": "不一致：[、——预算」预算\n1 处与脚本不一致\n",
+   "code": 1
+  },
+  {
+   "name": "随机 compare 39",
+   "argv": [
+    "compare",
+    "s.md",
+    "b.md"
+   ],
+   "files": {
+    "s.md": "6L+Z5LiA5q2l5pyA5a655piT6KKr5Z2R77yBCuWFiOeci+WQiOWQjOWGjeS7mOmSseOAguS7iuWkqeivtOS4ieS7tuS6i+OAggrlt6XmnJ/kuIDoiKzlm5vljYHkupTlpKnjgIIqKg==",
+    "b.md": "CS0g5Y+j5pKt77ya5bel5pyf5LiA6Iis5Zub5Y2B5LqU4oCc5aSp44CC5LuK5aSp6K+05LiJ5Lu25LqL44CCCg=="
+   },
+   "outputs": {},
+   "stdout": "口播一致\n",
+   "code": 0
+  }
+ ]
+}

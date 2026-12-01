@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(vc:*)",
+      "Bash(ffprobe:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(vc-render:*)",
+      "Bash(vc-studio:*)",
+      "WebSearch",
+      "WebFetch"
+    ]
+  },
+  "autoCompactWindow": 200000,
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "vc context --hook"
+          }
+        ]
+      }
+    ]
+  }
+}

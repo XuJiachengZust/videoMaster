@@ -1,0 +1,797 @@
+{
+ "python": "3.9.6",
+ "script": "apps/runner/test/parity/reference/talking_cut.py",
+ "now": "2026-11-03T12:05:06+08:00",
+ "cases": [
+  {
+   "argv": [],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut [-h] {plan,render,captions} ...\nvc cut: error: the following arguments are required: cmd\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "-h"
+   ],
+   "code": 0,
+   "out": "usage: vc cut [-h] {plan,render,captions} ...\n\n口播粗剪：建粗剪任务、出粗剪片和字幕\n\npositional arguments:\n  {plan,render,captions}\n    plan                按 words.json 和 cuts.json 建粗剪任务（不经人工复核）\n    render              出粗剪片（不带字幕和画面层）\n    captions            出对齐粗剪片的 Caption[]\n\noptions:\n  -h, --help            show this help message and exit\n",
+   "err": "",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "--help"
+   ],
+   "code": 0,
+   "out": "usage: vc cut [-h] {plan,render,captions} ...\n\n口播粗剪：建粗剪任务、出粗剪片和字幕\n\npositional arguments:\n  {plan,render,captions}\n    plan                按 words.json 和 cuts.json 建粗剪任务（不经人工复核）\n    render              出粗剪片（不带字幕和画面层）\n    captions            出对齐粗剪片的 Caption[]\n\noptions:\n  -h, --help            show this help message and exit\n",
+   "err": "",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "bogus"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut [-h] {plan,render,captions} ...\nvc cut: error: argument cmd: invalid choice: 'bogus' (choose from 'plan', 'render', 'captions')\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut plan [-h] --video VIDEO --words WORDS [--cuts CUTS] job\nvc cut plan: error: the following arguments are required: job, --video, --words\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan",
+    "-h"
+   ],
+   "code": 0,
+   "out": "usage: vc cut plan [-h] --video VIDEO --words WORDS [--cuts CUTS] job\n\npositional arguments:\n  job            任务目录，快速模式用 data/media/CNT-XXXX/edit/cut\n\noptions:\n  -h, --help     show this help message and exit\n  --video VIDEO  原片\n  --words WORDS  teardown.py 出的 words.json\n  --cuts CUTS    删词决定，默认 <任务目录>/cuts.json\n",
+   "err": "",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "render",
+    "--help"
+   ],
+   "code": 0,
+   "out": "usage: vc cut render [-h] --out OUT [--fps FPS] job\n\npositional arguments:\n  job         任务目录（plan 建的）\n\noptions:\n  -h, --help  show this help message and exit\n  --out OUT   输出 mp4\n  --fps FPS   输出帧率，默认跟原片\n",
+   "err": "",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "captions",
+    "-h"
+   ],
+   "code": 0,
+   "out": "usage: vc cut captions [-h] [--out OUT] job\n\npositional arguments:\n  job         任务目录（plan 建的）\n\noptions:\n  -h, --help  show this help message and exit\n  --out OUT   默认 <任务目录>/captions.json\n",
+   "err": "",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan",
+    "job",
+    "--video",
+    "v.mp4",
+    "--words",
+    "w.json"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "plan",
+    "job": "job",
+    "video": "v.mp4",
+    "words": "w.json",
+    "cuts": null
+   }
+  },
+  {
+   "argv": [
+    "plan",
+    "job",
+    "--video",
+    "v.mp4",
+    "--words",
+    "w.json",
+    "--cuts",
+    "c.json"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "plan",
+    "job": "job",
+    "video": "v.mp4",
+    "words": "w.json",
+    "cuts": "c.json"
+   }
+  },
+  {
+   "argv": [
+    "plan",
+    "--video=v.mp4",
+    "--words=w.json",
+    "job"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "plan",
+    "job": "job",
+    "video": "v.mp4",
+    "words": "w.json",
+    "cuts": null
+   }
+  },
+  {
+   "argv": [
+    "plan",
+    "--vid",
+    "v.mp4",
+    "--w",
+    "w.json",
+    "--c",
+    "c.json",
+    "job"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "plan",
+    "job": "job",
+    "video": "v.mp4",
+    "words": "w.json",
+    "cuts": "c.json"
+   }
+  },
+  {
+   "argv": [
+    "plan",
+    "job",
+    "--video",
+    "v.mp4"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut plan [-h] --video VIDEO --words WORDS [--cuts CUTS] job\nvc cut plan: error: the following arguments are required: --words\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan",
+    "job",
+    "--video"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut plan [-h] --video VIDEO --words WORDS [--cuts CUTS] job\nvc cut plan: error: argument --video: expected one argument\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan",
+    "job",
+    "--video",
+    "--words",
+    "w.json"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut plan [-h] --video VIDEO --words WORDS [--cuts CUTS] job\nvc cut plan: error: argument --video: expected one argument\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan",
+    "job",
+    "extra",
+    "--video",
+    "v",
+    "--words",
+    "w"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut [-h] {plan,render,captions} ...\nvc cut: error: unrecognized arguments: extra\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan",
+    "job",
+    "--video",
+    "v",
+    "--words",
+    "w",
+    "--bogus"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut [-h] {plan,render,captions} ...\nvc cut: error: unrecognized arguments: --bogus\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan",
+    "job",
+    "--video",
+    "v",
+    "--words",
+    "w",
+    "--bogus",
+    "x"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut [-h] {plan,render,captions} ...\nvc cut: error: unrecognized arguments: --bogus x\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan",
+    "--",
+    "--job",
+    "--video",
+    "v",
+    "--words",
+    "w"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut plan [-h] --video VIDEO --words WORDS [--cuts CUTS] job\nvc cut plan: error: the following arguments are required: --video, --words\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan",
+    "--video",
+    "v",
+    "--words",
+    "w",
+    "--",
+    "job"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "plan",
+    "job": "job",
+    "video": "v",
+    "words": "w",
+    "cuts": null
+   }
+  },
+  {
+   "argv": [
+    "plan",
+    "--video",
+    "v",
+    "--words",
+    "w",
+    "--",
+    "job",
+    "more"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut [-h] {plan,render,captions} ...\nvc cut: error: unrecognized arguments: more\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan",
+    "--video",
+    "-5",
+    "--words",
+    "w",
+    "job"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "plan",
+    "job": "job",
+    "video": "-5",
+    "words": "w",
+    "cuts": null
+   }
+  },
+  {
+   "argv": [
+    "plan",
+    "--video",
+    "-x",
+    "--words",
+    "w",
+    "job"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut plan [-h] --video VIDEO --words WORDS [--cuts CUTS] job\nvc cut plan: error: argument --video: expected one argument\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan",
+    "--video",
+    "a b",
+    "--words",
+    "-a b",
+    "job"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "plan",
+    "job": "job",
+    "video": "a b",
+    "words": "-a b",
+    "cuts": null
+   }
+  },
+  {
+   "argv": [
+    "plan",
+    "-x",
+    "job",
+    "--video",
+    "v",
+    "--words",
+    "w"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut [-h] {plan,render,captions} ...\nvc cut: error: unrecognized arguments: -x\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan",
+    "-hfoo"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut plan [-h] --video VIDEO --words WORDS [--cuts CUTS] job\nvc cut plan: error: argument -h/--help: ignored explicit argument 'foo'\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan",
+    "--help=1"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut plan [-h] --video VIDEO --words WORDS [--cuts CUTS] job\nvc cut plan: error: argument -h/--help: ignored explicit argument '1'\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan",
+    "-hh",
+    "job"
+   ],
+   "code": 0,
+   "out": "usage: vc cut plan [-h] --video VIDEO --words WORDS [--cuts CUTS] job\n\npositional arguments:\n  job            任务目录，快速模式用 data/media/CNT-XXXX/edit/cut\n\noptions:\n  -h, --help     show this help message and exit\n  --video VIDEO  原片\n  --words WORDS  teardown.py 出的 words.json\n  --cuts CUTS    删词决定，默认 <任务目录>/cuts.json\n",
+   "err": "",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan",
+    "job",
+    "--video",
+    "v",
+    "--video",
+    "v2",
+    "--words",
+    "w"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "plan",
+    "job": "job",
+    "video": "v2",
+    "words": "w",
+    "cuts": null
+   }
+  },
+  {
+   "argv": [
+    "plan",
+    "",
+    "--video",
+    "",
+    "--words",
+    ""
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "plan",
+    "job": "",
+    "video": "",
+    "words": "",
+    "cuts": null
+   }
+  },
+  {
+   "argv": [
+    "render",
+    "job",
+    "--out",
+    "o.mp4"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "render",
+    "job": "job",
+    "out": "o.mp4",
+    "fps": null
+   }
+  },
+  {
+   "argv": [
+    "render",
+    "job",
+    "--out",
+    "o.mp4",
+    "--fps",
+    "25"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "render",
+    "job": "job",
+    "out": "o.mp4",
+    "fps": 25.0
+   }
+  },
+  {
+   "argv": [
+    "render",
+    "job",
+    "--out",
+    "o.mp4",
+    "--fps",
+    "29.97"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "render",
+    "job": "job",
+    "out": "o.mp4",
+    "fps": 29.97
+   }
+  },
+  {
+   "argv": [
+    "render",
+    "job",
+    "--out",
+    "o.mp4",
+    "--fps",
+    "abc"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut render [-h] --out OUT [--fps FPS] job\nvc cut render: error: argument --fps: invalid float value: 'abc'\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "render",
+    "job",
+    "--out",
+    "o.mp4",
+    "--fps",
+    "1_000"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "render",
+    "job": "job",
+    "out": "o.mp4",
+    "fps": 1000.0
+   }
+  },
+  {
+   "argv": [
+    "render",
+    "job",
+    "--out",
+    "o.mp4",
+    "--fps",
+    " 30 "
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "render",
+    "job": "job",
+    "out": "o.mp4",
+    "fps": 30.0
+   }
+  },
+  {
+   "argv": [
+    "render",
+    "job",
+    "--out",
+    "o.mp4",
+    "--fps",
+    "-5"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "render",
+    "job": "job",
+    "out": "o.mp4",
+    "fps": -5.0
+   }
+  },
+  {
+   "argv": [
+    "render",
+    "job",
+    "--out",
+    "o.mp4",
+    "--fps",
+    "inf"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "render",
+    "job": "job",
+    "out": "o.mp4",
+    "fps": Infinity
+   }
+  },
+  {
+   "argv": [
+    "render",
+    "job",
+    "--out",
+    "o.mp4",
+    "--fps",
+    "nan"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "render",
+    "job": "job",
+    "out": "o.mp4",
+    "fps": NaN
+   }
+  },
+  {
+   "argv": [
+    "render",
+    "job",
+    "--out",
+    "o.mp4",
+    "--fps=0"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "render",
+    "job": "job",
+    "out": "o.mp4",
+    "fps": 0.0
+   }
+  },
+  {
+   "argv": [
+    "render",
+    "job",
+    "--fps",
+    "30"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut render [-h] --out OUT [--fps FPS] job\nvc cut render: error: the following arguments are required: --out\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "render",
+    "job",
+    "--o",
+    "o.mp4",
+    "--f",
+    "24"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "render",
+    "job": "job",
+    "out": "o.mp4",
+    "fps": 24.0
+   }
+  },
+  {
+   "argv": [
+    "render",
+    "--out",
+    "o.mp4"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut render [-h] --out OUT [--fps FPS] job\nvc cut render: error: the following arguments are required: job\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "captions",
+    "job"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "captions",
+    "job": "job",
+    "out": null
+   }
+  },
+  {
+   "argv": [
+    "captions",
+    "job",
+    "--out",
+    "c.json"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "captions",
+    "job": "job",
+    "out": "c.json"
+   }
+  },
+  {
+   "argv": [
+    "captions",
+    "job",
+    "--out"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut captions [-h] [--out OUT] job\nvc cut captions: error: argument --out: expected one argument\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "captions",
+    "job",
+    "job2"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut [-h] {plan,render,captions} ...\nvc cut: error: unrecognized arguments: job2\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "captions"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut captions [-h] [--out OUT] job\nvc cut captions: error: the following arguments are required: job\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "captions",
+    "--out",
+    "x",
+    "--",
+    "-job"
+   ],
+   "code": 0,
+   "out": "",
+   "err": "",
+   "parsed": {
+    "cmd": "captions",
+    "job": "-job",
+    "out": "x"
+   }
+  },
+  {
+   "argv": [
+    "--bogus",
+    "plan"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut plan [-h] --video VIDEO --words WORDS [--cuts CUTS] job\nvc cut plan: error: the following arguments are required: job, --video, --words\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "--",
+    "plan"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut [-h] {plan,render,captions} ...\nvc cut: error: argument cmd: invalid choice: '--' (choose from 'plan', 'render', 'captions')\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "-x"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut [-h] {plan,render,captions} ...\nvc cut: error: the following arguments are required: cmd\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "plan",
+    "job",
+    "--video",
+    "v",
+    "--words",
+    "w",
+    "-"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut [-h] {plan,render,captions} ...\nvc cut: error: unrecognized arguments: -\n",
+   "parsed": null
+  },
+  {
+   "argv": [
+    "captions",
+    "job",
+    "--out",
+    "--",
+    "x"
+   ],
+   "code": 2,
+   "out": "",
+   "err": "usage: vc cut captions [-h] [--out OUT] job\nvc cut captions: error: argument --out: expected one argument\n",
+   "parsed": null
+  }
+ ]
+}

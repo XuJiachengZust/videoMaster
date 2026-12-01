@@ -1,0 +1,100 @@
+#!/usr/bin/env node
+// 测试用的假 vc-studio（底座的专家模式命令）：new（按 edit/props.json 建工程：写 project.json 和 theme.json）、
+// （同真的：studio/ 目录已经在就报“已经有专家工程”，--force 先删掉 src、theme.json、project.json 再建）、
+// open（起一个 HTTP 服务假装是 Studio，第一行 stdout 打 {url, port}，常驻到被关）、
+// still（写一张假的 png，内容带上 theme.json，改前改后不一样）、snapshot、versions。
+// 每次调用记一行到 VC_FAKE_KIT_LOG：{bin, argv, cwd, workspace, bridge: {url, token, project}, pid}。
+// VC_FAKE_STUDIO_FAIL=1：open 起不来；VC_FAKE_STILL_FAIL=1：still 失败；VC_FAKE_STUDIO_SLOW_MS：open 先等这么久；
+// VC_FAKE_STUDIO_NEW_FAIL=1：new 失败；VC_FAKE_STUDIO_NEW_GATE=<文件>：new 等这个文件出现了才建（测“正在准备”）。
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+
+const argv = process.argv.slice(2);
+const ws = process.env.VC_WORKSPACE || process.cwd();
+if (process.env.VC_FAKE_KIT_LOG) {
+  fs.appendFileSync(
+    process.env.VC_FAKE_KIT_LOG,
+    JSON.stringify({
+      bin: 'vc-studio',
+      argv,
+      cwd: process.cwd(),
+      workspace: process.env.VC_WORKSPACE ?? null,
+      bridge: { url: process.env.REMOTION_VC_BRIDGE_URL ?? null, token: process.env.REMOTION_VC_BRIDGE_TOKEN ?? null, project: process.env.REMOTION_VC_PROJECT ?? null },
+      pid: process.pid,
+    }) + '\n',
+  );
+}
+const out = (v) => process.stdout.write(JSON.stringify(v) + '\n');
+const fail = (msg, code = 1) => {
+  process.stderr.write(`vc-studio：${msg}\n`);
+  process.exit(code);
+};
+const opt = (name) => {
+  const i = argv.indexOf(name);
+  return i >= 0 ? argv[i + 1] : undefined;
+};
+const [cmd, cnt] = argv;
+const project = path.join(ws, 'data/media', cnt ?? '', 'studio');
+
+/** new <CNT> --from props [--force]：没有 props 或已经有工程（没加 --force）失败。 */
+function newProject() {
+  if (process.env.VC_FAKE_STUDIO_NEW_FAIL === '1') fail('展开失败：quote-cards 片型的 props 还不能展开');
+  if (opt('--from') !== 'props') fail('假的 vc-studio 只认 new <CNT> --from props', 2);
+  if (!fs.existsSync(path.join(ws, 'data/media', cnt, 'edit/props.json'))) fail(`${cnt} 没有 edit/props.json`);
+  // 同真的：看的是 studio/ 目录在不在（不是 project.json）
+  if (fs.existsSync(project) && !argv.includes('--force')) fail(`已经有专家工程 data/media/${cnt}/studio；要重建加 --force`);
+  if (argv.includes('--force')) for (const name of ['src', 'theme.json', 'project.json']) fs.rmSync(path.join(project, name), { recursive: true, force: true });
+  fs.mkdirSync(path.join(project, 'src/scenes'), { recursive: true });
+  fs.writeFileSync(path.join(project, 'theme.json'), JSON.stringify({ name: '主题', base: 'clean', overrides: {} }));
+  fs.writeFileSync(path.join(project, 'project.json'), JSON.stringify({ kit: '0.1.0', from: 'props', composition: 'Main', createdAt: '2026-11-04T10:00:00+08:00' }));
+  out({ project: `data/media/${cnt}/studio`, from: 'props', composition: 'Main' });
+}
+
+if (cmd !== undefined && cmd !== 'new' && !fs.existsSync(path.join(project, 'project.json'))) fail(`${cnt} 没有工程`);
+
+switch (cmd) {
+  case 'new': {
+    const gate = process.env.VC_FAKE_STUDIO_NEW_GATE;
+    const wait = () => (gate && !fs.existsSync(gate) ? setTimeout(wait, 20) : newProject());
+    wait();
+    break;
+  }
+  case 'open': {
+    if (process.env.VC_FAKE_STUDIO_FAIL === '1') {
+      process.stderr.write('Studio 打包失败：src/scenes/Hook.tsx 第 3 行语法错误\n');
+      process.exit(1);
+    }
+    const port = Number(opt('--port'));
+    setTimeout(() => {
+      const server = http.createServer((req, res) => res.end('studio ' + cnt));
+      server.listen(port, '127.0.0.1', () => {
+        process.stderr.write('Studio 准备好了\n');
+        out({ url: `http://127.0.0.1:${port}`, port });
+        process.stdout.write('后面的输出不管\n');
+      });
+    }, Number(process.env.VC_FAKE_STUDIO_SLOW_MS ?? 0));
+    process.on('SIGTERM', () => process.exit(0));
+    break;
+  }
+  case 'still': {
+    if (process.env.VC_FAKE_STILL_FAIL === '1') fail('出帧失败');
+    const file = opt('--out');
+    const theme = fs.existsSync(path.join(project, 'theme.json')) ? fs.readFileSync(path.join(project, 'theme.json'), 'utf8') : '';
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, `png frame ${opt('--frame')} ${theme}`);
+    out({ out: file, frame: Number(opt('--frame')) });
+    break;
+  }
+  case 'snapshot':
+    out({ version: '002', changed: true });
+    break;
+  case 'versions':
+    out([
+      { version: '001', at: '2026-11-03T10:00:00+08:00', files: 4 },
+      { version: '002', at: '2026-11-03T10:05:00+08:00', files: 5 },
+    ]);
+    break;
+  default:
+    fail(`假的 vc-studio 不认识：${argv.join(' ')}`, 2);
+}

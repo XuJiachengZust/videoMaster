@@ -1,0 +1,9 @@
+{
+ "status_code": 0,
+ "aweme_detail": null,
+ "filter_detail": {
+  "aweme_id": "7660061608801996068",
+  "filter_reason": "status_self_see",
+  "detail_msg": "作品已被作者设置为仅自己可见"
+ }
+}

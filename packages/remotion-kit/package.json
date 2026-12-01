@@ -1,0 +1,71 @@
+{
+  "name": "@video-core/remotion-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "全局唯一的 Remotion 底座：主题（风格）、字体库、元件、片型；快速模式的渲染命令 vc-render，专家模式的工程命令 vc-studio",
+  "type": "module",
+  "bin": {
+    "vc-render": "bin/vc-render",
+    "vc-studio": "bin/vc-studio"
+  },
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.ts",
+    "test:render": "node --disable-warning=ExperimentalWarning --test --test-timeout=900000 test/render.smoke.ts",
+    "typecheck": "tsc --noEmit",
+    "fixtures": "node --disable-warning=ExperimentalWarning test/fixtures.ts",
+    "fonts": "node --disable-warning=ExperimentalWarning scripts/fetch-fonts.ts",
+    "studio": "remotion studio src/index.ts"
+  },
+  "dependencies": {
+    "@babel/parser": "7.24.1",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/animated-emoji": "4.0.539",
+    "@remotion/animation-utils": "4.0.539",
+    "@remotion/bundler": "4.0.539",
+    "@remotion/captions": "4.0.539",
+    "@remotion/cli": "4.0.539",
+    "@remotion/effects": "4.0.539",
+    "@remotion/fonts": "4.0.539",
+    "@remotion/gif": "4.0.539",
+    "@remotion/google-fonts": "4.0.539",
+    "@remotion/layout-utils": "4.0.539",
+    "@remotion/light-leaks": "4.0.539",
+    "@remotion/lottie": "4.0.539",
+    "@remotion/media": "4.0.539",
+    "@remotion/media-utils": "4.0.539",
+    "@remotion/motion-blur": "4.0.539",
+    "@remotion/noise": "4.0.539",
+    "@remotion/paths": "4.0.539",
+    "@remotion/player": "4.0.539",
+    "@remotion/preload": "4.0.539",
+    "@remotion/renderer": "4.0.539",
+    "@remotion/rive": "4.0.539",
+    "@remotion/rounded-text-box": "4.0.539",
+    "@remotion/sfx": "4.0.539",
+    "@remotion/shapes": "4.0.539",
+    "@remotion/starburst": "4.0.539",
+    "@remotion/studio": "4.0.539",
+    "@remotion/svg-3d-engine": "4.0.539",
+    "@remotion/tailwind-v4": "4.0.539",
+    "@remotion/three": "4.0.539",
+    "@remotion/transitions": "4.0.539",
+    "@remotion/web-renderer": "4.0.539",
+    "@remotion/zod-types": "4.0.539",
+    "lottie-web": "5.13.0",
+    "mediabunny": "1.62.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.539",
+    "three": "0.187.0",
+    "zod": "4.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}

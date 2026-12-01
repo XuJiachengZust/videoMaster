@@ -1,0 +1,116 @@
+{
+ "code": 0,
+ "message": "0",
+ "ttl": 1,
+ "data": {
+  "from": "local",
+  "result": "suee",
+  "quality": 32,
+  "format": "flv480",
+  "timelength": 554117,
+  "accept_format": "flv,flv720,flv480,mp4",
+  "accept_description": [
+   "高清 1080P",
+   "高清 720P",
+   "清晰 480P",
+   "流畅 360P"
+  ],
+  "accept_quality": [
+   80,
+   64,
+   32,
+   16
+  ],
+  "video_codecid": 7,
+  "dash": {
+   "duration": 555,
+   "video": [
+    {
+     "id": 32,
+     "baseUrl": "https://upos-sz-mirror.bilivideo.test/v32-7.m4s?e=x",
+     "backupUrl": [
+      "https://upos-sz-mirror.bilivideo.test/v32-7-bak.m4s?e=x"
+     ],
+     "bandwidth": 789485,
+     "mimeType": "video/mp4",
+     "codecs": "avc1.64001F",
+     "width": 852,
+     "height": 480,
+     "frameRate": "30.303",
+     "codecid": 7
+    },
+    {
+     "id": 32,
+     "baseUrl": "https://upos-sz-mirror.bilivideo.test/v32-13.m4s?e=x",
+     "backupUrl": [
+      "https://upos-sz-mirror.bilivideo.test/v32-13-bak.m4s?e=x"
+     ],
+     "bandwidth": 190733,
+     "mimeType": "video/mp4",
+     "codecs": "av01.0.00M.10.0.110.01.01.01.0",
+     "width": 852,
+     "height": 480,
+     "frameRate": "29.970",
+     "codecid": 13
+    },
+    {
+     "id": 16,
+     "baseUrl": "https://upos-sz-mirror.bilivideo.test/v16-7.m4s?e=x",
+     "backupUrl": [
+      "https://upos-sz-mirror.bilivideo.test/v16-7-bak.m4s?e=x"
+     ],
+     "bandwidth": 352759,
+     "mimeType": "video/mp4",
+     "codecs": "avc1.64001E",
+     "width": 640,
+     "height": 360,
+     "frameRate": "30.303",
+     "codecid": 7
+    },
+    {
+     "id": 16,
+     "baseUrl": "https://upos-sz-mirror.bilivideo.test/v16-13.m4s?e=x",
+     "backupUrl": [
+      "https://upos-sz-mirror.bilivideo.test/v16-13-bak.m4s?e=x"
+     ],
+     "bandwidth": 140261,
+     "mimeType": "video/mp4",
+     "codecs": "av01.0.00M.10.0.110.01.01.01.0",
+     "width": 640,
+     "height": 360,
+     "frameRate": "29.970",
+     "codecid": 13
+    }
+   ],
+   "audio": [
+    {
+     "id": 30216,
+     "baseUrl": "https://upos-sz-mirror.bilivideo.test/a30216.m4s?e=x",
+     "backupUrl": [],
+     "bandwidth": 67155,
+     "mimeType": "audio/mp4",
+     "codecs": "mp4a.40.2",
+     "codecid": 0
+    },
+    {
+     "id": 30232,
+     "baseUrl": "https://upos-sz-mirror.bilivideo.test/a30232.m4s?e=x",
+     "backupUrl": [],
+     "bandwidth": 132691,
+     "mimeType": "audio/mp4",
+     "codecs": "mp4a.40.2",
+     "codecid": 0
+    },
+    {
+     "id": 30280,
+     "baseUrl": "https://upos-sz-mirror.bilivideo.test/a30280.m4s?e=x",
+     "backupUrl": [],
+     "bandwidth": 190926,
+     "mimeType": "audio/mp4",
+     "codecs": "mp4a.40.2",
+     "codecid": 0
+    }
+   ]
+  }
+ }
+}

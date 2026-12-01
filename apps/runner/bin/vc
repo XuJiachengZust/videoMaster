@@ -1,0 +1,13 @@
+#!/bin/sh
+# vc：客户库命令。解开符号链接找到本文件的真实位置，再用 node 跑 TS 入口（原生类型剥离，要求 Node ≥ 23.6）。
+# 屏蔽 ExperimentalWarning（类型剥离、node:sqlite 都会打），stdout 只留命令自己的输出。
+self=$0
+while [ -L "$self" ]; do
+  link=$(readlink "$self")
+  case $link in
+    /*) self=$link ;;
+    *) self=$(dirname "$self")/$link ;;
+  esac
+done
+here=$(cd -P "$(dirname "$self")" && pwd) || exit 1
+exec node --disable-warning=ExperimentalWarning "$here/../src/vc/cli.ts" "$@"

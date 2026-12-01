@@ -1,0 +1,160 @@
+{
+ "id": "dQw4w9WgXcQ",
+ "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)",
+ "description": "The official video for “Never Gonna Give You Up” by Rick Astley. \n\nNever: The Autobiography 📚 OUT NOW! \nFollow this link to get your copy and listen to Rick’s ‘Never’ playlist ❤️ #RickAstleyNever\nhttp",
+ "uploader": "Rick Astley",
+ "uploader_id": "@RickAstleyYT",
+ "uploader_url": "https://www.youtube.com/@RickAstleyYT",
+ "channel": "Rick Astley",
+ "channel_id": "UCuAXFkgsw1L7xaCfnd5JJOw",
+ "timestamp": 1256453853,
+ "upload_date": "20091025",
+ "duration": 213,
+ "duration_string": "3:33",
+ "width": 1920,
+ "height": 1080,
+ "view_count": 1831499213,
+ "like_count": 19491713,
+ "comment_count": 2400000,
+ "repost_count": null,
+ "tags": [
+  "rick astley",
+  "Never Gonna Give You Up",
+  "nggyu",
+  "never gonna give you up lyrics",
+  "rick rolled",
+  "Rick Roll"
+ ],
+ "thumbnail": "https://i.ytimg.com/vi_webp/dQw4w9WgXcQ/maxresdefault.webp",
+ "webpage_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+ "extractor": "youtube",
+ "extractor_key": "Youtube",
+ "availability": "public",
+ "live_status": "not_live",
+ "age_limit": 0,
+ "format_id": "137+140",
+ "ext": "mp4",
+ "vcodec": "avc1.640028",
+ "acodec": "mp4a.40.2",
+ "filesize_approx": 84361446,
+ "http_headers": null,
+ "requested_formats": [
+  {
+   "format_id": "137",
+   "ext": "mp4",
+   "vcodec": "avc1.640028",
+   "acodec": "none",
+   "width": 1920,
+   "height": 1080,
+   "filesize": 80911999,
+   "filesize_approx": 80911979,
+   "protocol": "https",
+   "http_headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-us,en;q=0.5",
+    "Sec-Fetch-Mode": "navigate"
+   },
+   "url": "https://rr1---sn-test.googlevideo.test/videoplayback?itag=137"
+  },
+  {
+   "format_id": "140",
+   "ext": "m4a",
+   "vcodec": "none",
+   "acodec": "mp4a.40.2",
+   "width": null,
+   "height": null,
+   "filesize": 3449447,
+   "filesize_approx": 3449431,
+   "protocol": "https",
+   "http_headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-us,en;q=0.5",
+    "Sec-Fetch-Mode": "navigate"
+   },
+   "url": "https://rr1---sn-test.googlevideo.test/videoplayback?itag=140"
+  }
+ ],
+ "subtitles": {
+  "en": [
+   {
+    "ext": "vtt",
+    "url": "https://www.youtube.test/api/timedtext?lang=en&fmt=vtt",
+    "name": "en"
+   }
+  ],
+  "de-DE": [
+   {
+    "ext": "vtt",
+    "url": "https://www.youtube.test/api/timedtext?lang=de-DE&fmt=vtt",
+    "name": "de-DE"
+   }
+  ],
+  "ja": [
+   {
+    "ext": "vtt",
+    "url": "https://www.youtube.test/api/timedtext?lang=ja&fmt=vtt",
+    "name": "ja"
+   }
+  ],
+  "pt-BR": [
+   {
+    "ext": "vtt",
+    "url": "https://www.youtube.test/api/timedtext?lang=pt-BR&fmt=vtt",
+    "name": "pt-BR"
+   }
+  ],
+  "es-419": [
+   {
+    "ext": "vtt",
+    "url": "https://www.youtube.test/api/timedtext?lang=es-419&fmt=vtt",
+    "name": "es-419"
+   }
+  ]
+ },
+ "automatic_captions": {
+  "en": [
+   {
+    "ext": "vtt",
+    "url": "https://www.youtube.test/api/timedtext?lang=en&fmt=vtt",
+    "name": "en"
+   }
+  ],
+  "ja": [
+   {
+    "ext": "vtt",
+    "url": "https://www.youtube.test/api/timedtext?lang=ja&fmt=vtt",
+    "name": "ja"
+   }
+  ],
+  "zh-Hans": [
+   {
+    "ext": "vtt",
+    "url": "https://www.youtube.test/api/timedtext?lang=zh-Hans&fmt=vtt",
+    "name": "zh-Hans"
+   }
+  ],
+  "zh-Hant": [
+   {
+    "ext": "vtt",
+    "url": "https://www.youtube.test/api/timedtext?lang=zh-Hant&fmt=vtt",
+    "name": "zh-Hant"
+   }
+  ],
+  "en-orig": [
+   {
+    "ext": "vtt",
+    "url": "https://www.youtube.test/api/timedtext?lang=en-orig&fmt=vtt",
+    "name": "en-orig"
+   }
+  ],
+  "de": [
+   {
+    "ext": "vtt",
+    "url": "https://www.youtube.test/api/timedtext?lang=de&fmt=vtt",
+    "name": "de"
+   }
+  ]
+ }
+}

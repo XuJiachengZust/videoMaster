@@ -1,0 +1,90 @@
+[
+  {
+    "id": "sans",
+    "name": "思源黑体",
+    "family": "Source Han Sans SC",
+    "file": "SourceHanSansSC-VF.ttf.woff2",
+    "license": "OFL-1.1",
+    "source": "https://registry.npmmirror.com/@fontpkg/source-han-sans-sc-vf/-/source-han-sans-sc-vf-2.5.3.tgz#package/SourceHanSansSC-VF.ttf.woff2",
+    "sha256": "cfec773cdc2ea964de8713471c6fd20774bc40617f5567f92efeeccaca6604b0",
+    "bytes": 14129688,
+    "use": "端正清楚的黑体，什么都能用：字幕、要点、正文、原文摘录（可变字重 250–900）"
+  },
+  {
+    "id": "serif",
+    "name": "思源宋体",
+    "family": "Source Han Serif SC",
+    "file": "SourceHanSerifSC-VF.ttf.woff2",
+    "license": "OFL-1.1",
+    "source": "https://registry.npmmirror.com/@fontpkg/source-han-serif-sc-vf/-/source-han-serif-sc-vf-2.3.3.tgz#package/SourceHanSerifSC-VF.ttf.woff2",
+    "sha256": "95bee5840bd5bcc68ada7d9c32fbf40af38a7dadeb77bfae4dd26d85b131ce20",
+    "bytes": 21600852,
+    "use": "稳重、有书卷气的宋体：商务、文化类标题，正式文件的原文摘录（可变字重 250–900）"
+  },
+  {
+    "id": "wenkai",
+    "name": "霞鹜文楷",
+    "family": "LXGW WenKai",
+    "file": "LXGWWenKai-Medium.ttf",
+    "license": "OFL-1.1",
+    "source": "https://registry.npmmirror.com/@fontpkg/lxgw-wen-kai/-/lxgw-wen-kai-1.520.0.tgz#package/LXGWWenKai-Medium.ttf",
+    "sha256": "d7a98ff8898087f019e5617d026c3f83158926ec9e657184920dc4bc7d7d97c8",
+    "bytes": 24289708,
+    "use": "温和的楷体：讲故事、生活、情感、知识分享的标题和字幕（中等字重，视频里更清楚）"
+  },
+  {
+    "id": "smiley",
+    "name": "得意黑",
+    "family": "Smiley Sans",
+    "file": "SmileySans-Oblique.ttf.woff2",
+    "license": "OFL-1.1",
+    "source": "https://registry.npmmirror.com/@fontpkg/smiley-sans/-/smiley-sans-2.0.4.tgz#package/SmileySans-Oblique.ttf.woff2",
+    "sha256": "731f22973349404b15a88a99ef3b5dd4104c0965c23b7e485c1f11e84fea99e2",
+    "bytes": 1150924,
+    "use": "窄长的斜体黑，利落有劲：大标题、强调大字、封面（只适合大字）"
+  },
+  {
+    "id": "kuaile",
+    "name": "站酷快乐体",
+    "family": "ZCOOL KuaiLe",
+    "file": "ZCOOLKuaiLe_400Regular.ttf",
+    "license": "OFL-1.1",
+    "source": "https://registry.npmmirror.com/@expo-google-fonts/zcool-kuaile/-/zcool-kuaile-0.4.2.tgz#package/400Regular/ZCOOLKuaiLe_400Regular.ttf",
+    "sha256": "bc218a547914684c036e0e141bdc60fd94e5fbe22eb84e1f4d1859875fc2415b",
+    "bytes": 1514968,
+    "use": "圆润活泼的艺术字：轻松、亲和的标题、强调大字、字幕（约 7000 常用字，生僻字退回黑体）"
+  },
+  {
+    "id": "huangyou",
+    "name": "站酷庆科黄油体",
+    "family": "ZCOOL QingKe HuangYou",
+    "file": "ZCOOLQingKeHuangYou_400Regular.ttf",
+    "license": "OFL-1.1",
+    "source": "https://registry.npmmirror.com/@expo-google-fonts/zcool-qingke-huangyou/-/zcool-qingke-huangyou-0.4.1.tgz#package/400Regular/ZCOOLQingKeHuangYou_400Regular.ttf",
+    "sha256": "b92b125dcbf8641dd4eda72900ee9b7a03ef39988418ea44672d3c9598083d92",
+    "bytes": 8312296,
+    "use": "方正粗壮的艺术字、很醒目：大标题、封面大字、带货（只适合大字）"
+  },
+  {
+    "id": "xiaowei",
+    "name": "站酷小薇",
+    "family": "ZCOOL XiaoWei",
+    "file": "ZCOOLXiaoWei_400Regular.ttf",
+    "license": "OFL-1.1",
+    "source": "https://registry.npmmirror.com/@expo-google-fonts/zcool-xiaowei/-/zcool-xiaowei-0.4.1.tgz#package/400Regular/ZCOOLXiaoWei_400Regular.ttf",
+    "sha256": "f5ffee4980db40005b7d7e76f7e8c7a0f959e87d57c33aeb8c9793a5a1077a35",
+    "bytes": 6302244,
+    "use": "清秀的标题宋：文艺、美食、生活方式的标题（约 7000 常用字，生僻字退回宋体）"
+  },
+  {
+    "id": "mashan",
+    "name": "马善政毛笔楷书",
+    "family": "Ma Shan Zheng",
+    "file": "MaShanZheng_400Regular.ttf",
+    "license": "OFL-1.1",
+    "source": "https://registry.npmmirror.com/@expo-google-fonts/ma-shan-zheng/-/ma-shan-zheng-0.4.3.tgz#package/400Regular/MaShanZheng_400Regular.ttf",
+    "sha256": "016752d5574878419a95d6e89304613a7bf8b44199ec0f25308d999dfd75c7de",
+    "bytes": 5857936,
+    "use": "毛笔书法：国风、传统文化、节日的标题和印章（只适合大字，约 7000 常用字）"
+  }
+]

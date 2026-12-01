@@ -1,0 +1,173 @@
+{
+ "status_code": 0,
+ "aweme_detail": {
+  "aweme_id": "7660061608801996068",
+  "aweme_type": 68,
+  "desc": "三分钟讲清获客 #创业 #获客技巧",
+  "create_time": 1783497078,
+  "item_title": "",
+  "preview_title": "三分钟讲清获客",
+  "author": {
+   "nickname": "小宝的百货",
+   "uid": "7643459481669731387",
+   "sec_uid": "MS4wLjABAAAAexample",
+   "unique_id": "91338405505",
+   "short_id": "91338405505"
+  },
+  "statistics": {
+   "digg_count": 12034,
+   "comment_count": 56,
+   "share_count": 7,
+   "collect_count": 890,
+   "play_count": 0
+  },
+  "text_extra": [
+   {
+    "hashtag_name": "创业",
+    "type": 1
+   },
+   {
+    "hashtag_name": "",
+    "type": 0
+   }
+  ],
+  "status": {
+   "is_delete": false,
+   "is_prohibited": false,
+   "private_status": 0
+  },
+  "video_control": {
+   "allow_download": true
+  },
+  "video": {
+   "duration": 65945,
+   "width": 720,
+   "height": 1280,
+   "is_h265": 0,
+   "bit_rate": [
+    {
+     "gear_name": "normal_1080_0",
+     "bit_rate": 2400000,
+     "is_h265": 0,
+     "is_bytevc1": 0,
+     "format": "mp4",
+     "play_addr": {
+      "width": 1080,
+      "height": 1920,
+      "data_size": 20000000,
+      "uri": "h264-1080-low",
+      "url_list": [
+       "https://v1.dy-cdn.test/h264-1080-low.mp4?sig=a",
+       "https://v2.dy-cdn.test/h264-1080-low.mp4?sig=b"
+      ]
+     }
+    },
+    {
+     "gear_name": "adapt_lowest_1080_1",
+     "bit_rate": 1800000,
+     "is_h265": 1,
+     "is_bytevc1": 1,
+     "format": "mp4",
+     "play_addr": {
+      "width": 1080,
+      "height": 1920,
+      "data_size": 15000000,
+      "uri": "h265-1080",
+      "url_list": [
+       "https://v1.dy-cdn.test/h265-1080.mp4?sig=a",
+       "https://v2.dy-cdn.test/h265-1080.mp4?sig=b"
+      ]
+     }
+    },
+    {
+     "gear_name": "normal_1080_1",
+     "bit_rate": 3327784,
+     "is_h265": 0,
+     "is_bytevc1": 0,
+     "format": "mp4",
+     "play_addr": {
+      "width": 1080,
+      "height": 1920,
+      "data_size": 27431344,
+      "uri": "h264-1080-high",
+      "url_list": [
+       "https://v1.dy-cdn.test/h264-1080-high.mp4?sig=a",
+       "https://v2.dy-cdn.test/h264-1080-high.mp4?sig=b"
+      ]
+     }
+    },
+    {
+     "gear_name": "normal_720_0",
+     "bit_rate": 1200000,
+     "is_h265": 0,
+     "is_bytevc1": 0,
+     "format": "mp4",
+     "play_addr": {
+      "width": 720,
+      "height": 1280,
+      "data_size": 9000000,
+      "uri": "h264-720",
+      "url_list": [
+       "https://v1.dy-cdn.test/h264-720.mp4?sig=a",
+       "https://v2.dy-cdn.test/h264-720.mp4?sig=b"
+      ]
+     }
+    },
+    {
+     "gear_name": "normal_2160_0",
+     "bit_rate": 9000000,
+     "is_h265": 0,
+     "is_bytevc1": 1,
+     "format": "mp4",
+     "play_addr": {
+      "width": 2160,
+      "height": 3840,
+      "data_size": 90000000,
+      "uri": "bytevc1-4k",
+      "url_list": [
+       "https://v1.dy-cdn.test/bytevc1-4k.mp4?sig=a",
+       "https://v2.dy-cdn.test/bytevc1-4k.mp4?sig=b"
+      ]
+     }
+    }
+   ],
+   "play_addr": {
+    "width": 720,
+    "height": 1280,
+    "data_size": 9000000,
+    "uri": "play-addr",
+    "url_list": [
+     "https://v1.dy-cdn.test/play-addr.mp4?sig=a",
+     "https://v2.dy-cdn.test/play-addr.mp4?sig=b"
+    ]
+   },
+   "play_addr_h264": {
+    "width": 720,
+    "height": 1280,
+    "data_size": 9000000,
+    "uri": "play-addr-h264",
+    "url_list": [
+     "https://v1.dy-cdn.test/play-addr-h264.mp4?sig=a",
+     "https://v2.dy-cdn.test/play-addr-h264.mp4?sig=b"
+    ]
+   },
+   "origin_cover": {
+    "url_list": [
+     "https://p3.dy-img.test/origin-cover.jpeg"
+    ]
+   },
+   "cover": {
+    "url_list": [
+     "https://p3.dy-img.test/cover.jpeg"
+    ]
+   }
+  },
+  "images": [
+   {
+    "url_list": [
+     "https://p3.dy-img.test/1.jpeg"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+# 渲染缓存：bundle 和下载的 Chrome Headless Shell
+.cache/
+# 字体文件由 npm run fonts 按 fonts/fonts.json 下载（授权文本 fonts/licenses/ 进 Git）
+fonts/files/*
+!fonts/files/.gitkeep

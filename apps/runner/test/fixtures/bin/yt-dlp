@@ -1,0 +1,42 @@
+#!/usr/bin/env node
+// 测试用的假 yt-dlp：记下参数和看到的代理变量（FAKE_YTDLP_LOG），按参数做 dump 或下载。
+// FAKE_YTDLP_INFO：dump 时输出的 JSON 文件；FAKE_YTDLP_ERROR：dump 时 stderr 报这句、退出码 1；
+// FAKE_YTDLP_MEDIA：下载时当作 video.mp4 的文件；FAKE_YTDLP_TOO_LARGE=1：下载时说文件超过 max-filesize、不写文件。
+import fs from 'node:fs';
+import path from 'node:path';
+const argv = process.argv.slice(2);
+const opt = (name) => {
+  const i = argv.indexOf(name);
+  return i >= 0 ? argv[i + 1] : undefined;
+};
+if (process.env.FAKE_YTDLP_LOG) {
+  const proxyVars = Object.keys(process.env).filter((k) => /_proxy$/i.test(k));
+  fs.appendFileSync(process.env.FAKE_YTDLP_LOG, JSON.stringify({ argv, proxyVars }) + '\n');
+}
+if (argv.includes('--version')) {
+  console.log('2026.10.26');
+  process.exit(0);
+}
+if (argv.includes('--dump-single-json')) {
+  if (process.env.FAKE_YTDLP_ERROR) {
+    process.stderr.write(`WARNING: [youtube] something\nERROR: [youtube] dQw4w9WgXcQ: ${process.env.FAKE_YTDLP_ERROR}\n`);
+    process.exit(1);
+  }
+  process.stdout.write(fs.readFileSync(process.env.FAKE_YTDLP_INFO, 'utf8'));
+  process.exit(0);
+}
+if (argv.includes('--load-info-json')) {
+  const info = JSON.parse(fs.readFileSync(opt('--load-info-json'), 'utf8'));
+  const dir = path.dirname(opt('-o'));
+  if (process.env.FAKE_YTDLP_TOO_LARGE === '1') {
+    console.log(`[info] ${info.id}: File is larger than max-filesize (${opt('--max-filesize')} bytes). Aborting`);
+    process.exit(0);
+  }
+  fs.writeFileSync(path.join(dir, 'video.mp4'), process.env.FAKE_YTDLP_MEDIA ? fs.readFileSync(process.env.FAKE_YTDLP_MEDIA) : Buffer.from('fake mp4'));
+  if (argv.includes('--write-thumbnail')) fs.writeFileSync(path.join(dir, 'video.jpg'), Buffer.from([0xff, 0xd8, 0xff, 0xe0]));
+  const lang = opt('--sub-langs');
+  if (lang) fs.writeFileSync(path.join(dir, `video.${lang}.srt`), `1\n00:00:00,000 --> 00:00:01,000\n${lang} 字幕\n`);
+  process.exit(0);
+}
+process.stderr.write(`ERROR: 假 yt-dlp 不认识：${argv.join(' ')}\n`);
+process.exit(2);

@@ -1,0 +1,15 @@
+{
+  "name": "video-core",
+  "version": "0.12.0",
+  "private": true,
+  "description": "本机的短视频工作台：和数字员工对话，从素材库到脚本、方案，再到成片。",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "setup": "cd apps/runner && npm install && cd ../web && npm install && npm run build && cd ../../packages/remotion-kit && npm install && npm run fonts",
+    "start": "node apps/runner/src/main.ts"
+  }
+}

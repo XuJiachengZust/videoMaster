@@ -1,0 +1,17 @@
+{
+ "font_size": 0.4,
+ "body": [
+  {
+   "from": 0.5,
+   "to": 2.25,
+   "location": 2,
+   "content": "大家好，我是阿滴"
+  },
+  {
+   "from": 2.25,
+   "to": 4.0,
+   "location": 2,
+   "content": "今天来唱 Closer"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+#!/usr/bin/env node
+// 测试用的假 vc-render：只实现 --check-style 和 --preview，记下参数、工作目录和 VC_WORKSPACE（FAKE_VCRENDER_LOG）。
+// --check-style：JSON 里有 "bad" 字段就失败（退出码 1，stderr 指出字段）。
+// --preview：自定义风格要在 $VC_WORKSPACE/operations/styles/ 找得到；--style broken 或 FAKE_PREVIEW_FAIL=1 时失败；否则写一个小 jpg。
+import fs from 'node:fs';
+import path from 'node:path';
+const argv = process.argv.slice(2);
+const opt = (name) => {
+  const i = argv.indexOf(name);
+  return i >= 0 ? argv[i + 1] : undefined;
+};
+if (process.env.FAKE_VCRENDER_LOG) {
+  fs.appendFileSync(process.env.FAKE_VCRENDER_LOG, JSON.stringify({ argv, cwd: process.cwd(), workspace: process.env.VC_WORKSPACE ?? null }) + '\n');
+}
+if (argv[0] === '--check-style') {
+  const spec = JSON.parse(fs.readFileSync(argv[1], 'utf8'));
+  if ('bad' in spec) {
+    process.stderr.write(`${argv[1]}: overrides.caption.color 不是颜色：${JSON.stringify(spec.bad)}\n`);
+    process.exit(1);
+  }
+  process.stdout.write('校验通过\n' + JSON.stringify({ ok: true, base: spec.base }) + '\n');
+  process.exit(0);
+}
+if (argv[0] === '--preview') {
+  const style = opt('--style');
+  const out = opt('--out');
+  if (style === 'broken' || process.env.FAKE_PREVIEW_FAIL === '1') {
+    process.stderr.write('渲染预览失败：Chrome 起不来\n');
+    process.exit(1);
+  }
+  if (/^STY-/.test(style) && !fs.existsSync(path.join(process.env.VC_WORKSPACE ?? '', 'operations/styles', `${style}.json`))) {
+    process.stderr.write(`找不到风格 ${style}\n`);
+    process.exit(1);
+  }
+  fs.writeFileSync(out, Buffer.from([0xff, 0xd8, 0xff, 0xe0, ...Buffer.from(style)]));
+  process.stdout.write('正在渲染预览…\n' + JSON.stringify({ out }) + '\n');
+  process.exit(0);
+}
+process.stderr.write(`假的 vc-render 不认识：${argv.join(' ')}\n`);
+process.exit(2);
